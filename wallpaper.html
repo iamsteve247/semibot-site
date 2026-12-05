@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SemiBot — Live Wallpaper</title>
+<style>
+  :root{ --cyan:#4ef0d2; --violet:#8b5cff; --pink:#ff4d94; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#07060c;cursor:crosshair}
+  canvas{display:block;width:100vw;height:100vh}
+
+  /* the clock + brand, sits behind nothing, purely decorative */
+  .hud{
+    position:fixed;left:clamp(20px,4vw,56px);bottom:clamp(18px,4vh,48px);z-index:3;
+    pointer-events:none;user-select:none;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#f4f1ff;
+  }
+  .hud .t{font-size:clamp(44px,9vw,120px);line-height:.9;letter-spacing:-.04em;font-weight:700;
+    text-shadow:0 0 40px rgba(139,92,255,.45)}
+  .hud .d{margin-top:10px;font-size:clamp(10px,1.1vw,13px);letter-spacing:.32em;text-transform:uppercase;color:#a7a1c4}
+  .hud .d b{color:var(--cyan);font-weight:700}
+
+  .tag{
+    position:fixed;top:clamp(18px,4vh,44px);left:clamp(20px,4vw,56px);z-index:3;
+    display:flex;align-items:center;gap:9px;pointer-events:none;
+    font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--cyan);border:1px solid rgba(78,240,210,.35);border-radius:999px;padding:7px 14px;
+    background:rgba(78,240,210,.06);backdrop-filter:blur(6px);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:pulse 2.4s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(78,240,210,0)}100%{box-shadow:0 0 0 0 rgba(78,240,210,0)}}
+
+  .hint{
+    position:fixed;right:clamp(20px,4vw,56px);bottom:clamp(18px,4vh,48px);z-index:3;pointer-events:none;
+    font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:#6f6a8c;text-align:right;line-height:1.9;
+  }
+  .hint b{color:#a7a1c4;font-weight:400}
+
+  /* touch devices: the panel appears on a single tap */
+  .panel{
+    position:fixed;right:clamp(20px,4vw,56px);top:clamp(18px,4vh,44px);z-index:4;
+    display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:min(420px,70vw);
+    opacity:.22;transition:opacity .25s;
+  }
+  .panel:hover,.panel:focus-within{opacity:1}
+  .panel button{
+    font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);cursor:pointer;
+    background:rgba(7,6,12,.6);color:#a7a1c4;backdrop-filter:blur(8px);transition:.18s;
+  }
+  .panel button:hover{color:#f4f1ff;border-color:rgba(255,255,255,.4)}
+  .panel button[aria-pressed="true"]{background:#f4f1ff;color:#07060c;border-color:#f4f1ff;font-weight:700}
+  @media(max-width:640px){.hint{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<div class="tag"><i class="dot"></i> SemiBot · live wallpaper</div>
+
+<div class="panel" role="toolbar" aria-label="Wallpaper controls">
+  <button data-mode="nebula" aria-pressed="true">Nebula</button>
+  <button data-mode="grid" aria-pressed="false">Grid</button>
+  <button data-mode="orbits" aria-pressed="false">Orbits</button>
+  <button data-mode="glitch" aria-pressed="false">Glitch</button>
+  <button id="pause" aria-pressed="false">Pause</button>
+</div>
+
+<div class="hud">
+  <div class="t" id="clock">00:00</div>
+  <div class="d" id="date">SEMIBOT <b>@SemiBotPlays</b></div>
+</div>
+
+<div class="hint">
+  <b>Move the mouse</b> to bend the field<br>
+  <b>Click</b> to burst · <b>Space</b> to pause<br>
+  <b>1–4</b> switch modes
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const cv = document.getElementById("c");
+  const ctx = cv.getContext("2d", { alpha: false });
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let W = 0, H = 0, DPR = 1;
+  const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, down: 0 };
+  let paused = false, mode = "nebula", t = 0;
+
+  const COLORS = ["#4ef0d2", "#8b5cff", "#ff4d94", "#9ef7ff", "#ffc24b"];
+
+  /* ---------- particles ---------- */
+  const COUNT = reduce ? 220 : 900;
+  const parts = [];
+  function seed() {
+    parts.length = 0;
+    for (let i = 0; i < COUNT; i++) {
+      parts.push({
+        x: Math.random(), y: Math.random(),
+        z: 0.25 + Math.random() * 0.9,               // depth: 1 = big/close
+        vx: (Math.random() - 0.5) * 0.0006,
+        vy: (Math.random() - 0.5) * 0.0006,
+        size: 0.6 + Math.random() * 2.1,
+        c: COLORS[(Math.random() * COLORS.length) | 0],
+        ph: Math.random() * Math.PI * 2
+      });
+    }
+  }
+  seed();
+
+  /* ---------- burst rings on click ---------- */
+  const rings = [];
+  function burst(x, y) {
+    rings.push({ x, y, r: 0, life: 1, c: COLORS[(Math.random() * COLORS.length) | 0] });
+    if (rings.length > 6) rings.shift();
+  }
+
+  /* ---------- resize ---------- */
+  function resize() {
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    W = cv.width = Math.floor(innerWidth * DPR);
+    H = cv.height = Math.floor(innerHeight * DPR);
+    cv.style.width = innerWidth + "px";
+    cv.style.height = innerHeight + "px";
+  }
+  addEventListener("resize", resize);
+  resize();
+
+  /* ---------- input ---------- */
+  function point(e) {
+    mouse.tx = e.clientX / innerWidth;
+    mouse.ty = e.clientY / innerHeight;
+  }
+  addEventListener("pointermove", point);
+  addEventListener("pointerdown", e => {
+    point(e);
+    mouse.down = 1;
+    burst(mouse.tx * W, mouse.ty * H);
+  });
+  addEventListener("pointerup", () => (mouse.down = 0));
+  addEventListener("keydown", e => {
+    if (e.code === "Space") { e.preventDefault(); togglePause(); }
+    const i = ["Digit1", "Digit2", "Digit3", "Digit4"].indexOf(e.code);
+    if (i > -1) setMode(["nebula", "grid", "orbits", "glitch"][i]);
+  });
+
+  document.querySelectorAll(".panel [data-mode]").forEach(b =>
+    b.addEventListener("click", () => setMode(b.dataset.mode)));
+  function setMode(m) {
+    mode = m;
+    document.querySelectorAll("[data-mode]").forEach(b =>
+      b.setAttribute("aria-pressed", String(b.dataset.mode === m)));
+  }
+  const pauseBtn = document.getElementById("pause");
+  pauseBtn.addEventListener("click", togglePause);
+  function togglePause() {
+    paused = !paused;
+    pauseBtn.setAttribute("aria-pressed", String(paused));
+    pauseBtn.textContent = paused ? "Play" : "Pause";
+    if (!paused) loop();
+  }
+
+  /* ---------- drawing ---------- */
+  const scale = () => Math.max(W, H) / 1200;
+
+  function drawNebula(dt) {
+    // trails rather than a hard clear: gives the plumes their glow
+    ctx.fillStyle = "rgba(7,6,12,0.16)";
+    ctx.fillRect(0, 0, W, H);
+
+    const s = scale();
+    for (const p of parts) {
+      p.ph += dt * 0.0011;
+      // drift + gentle swirl around the pointer
+      p.x += p.vx + Math.sin(p.ph) * 0.00022;
+      p.y += p.vy + Math.cos(p.ph * 0.8) * 0.00019;
+
+      const px = p.x - mouse.x, py = p.y - mouse.y;
+      const d2 = px * px + py * py;
+      if (d2 < 0.05) {
+        const f = (0.05 - d2) * 0.0016 * p.z;
+        p.x += px * f * 60 * dt * 0.016;
+        p.y += py * f * 60 * dt * 0.016;
+      }
+      if (p.x < -0.05) p.x = 1.05; if (p.x > 1.05) p.x = -0.05;
+      if (p.y < -0.05) p.y = 1.05; if (p.y > 1.05) p.y = -0.05;
+
+      const x = p.x * W, y = p.y * H;
+      const r = p.size * s * p.z * (1 + mouse.down * 0.6);
+      ctx.globalAlpha = 0.16 + p.z * 0.5;
+      ctx.fillStyle = p.c;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // soft light following the pointer
+    const g = ctx.createRadialGradient(
+      mouse.x * W, mouse.y * H, 0,
+      mouse.x * W, mouse.y * H, Math.max(W, H) * 0.32);
+    g.addColorStop(0, "rgba(139,92,255,0.12)");
+    g.addColorStop(0.5, "rgba(78,240,210,0.04)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalCompositeOperation = "lighter";
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  function drawGrid(dt) {
+    ctx.fillStyle = "#07060c";
+    ctx.fillRect(0, 0, W, H);
+    const horizon = H * 0.38;
+    const bob = Math.sin(t * 0.0009) * H * 0.015;
+    const cx = W * (0.5 + (mouse.x - 0.5) * 0.25);
+
+    // sky glow
+    const sky = ctx.createLinearGradient(0, 0, 0, horizon);
+    sky.addColorStop(0, "rgba(139,92,255,0.28)");
+    sky.addColorStop(1, "rgba(7,6,12,0)");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, horizon);
+
+    // stars
+    for (let i = 0; i < 140; i++) {
+      const x = ((i * 97.13) % 1) * W, y = ((i * 41.77) % 1) * horizon;
+      const tw = 0.3 + 0.7 * Math.abs(Math.sin(t * 0.0016 + i));
+      ctx.globalAlpha = tw * 0.6;
+      ctx.fillStyle = i % 5 ? "#f4f1ff" : "#4ef0d2";
+      ctx.fillRect(x, y, 1.6 * DPR, 1.6 * DPR);
+    }
+    ctx.globalAlpha = 1;
+
+    // sun
+    const sunY = horizon - H * 0.16 + bob;
+    const sun = ctx.createLinearGradient(0, sunY - H * 0.12, 0, sunY + H * 0.12);
+    sun.addColorStop(0, "#ff4d94");
+    sun.addColorStop(1, "#8b5cff");
+    ctx.fillStyle = sun;
+    ctx.beginPath();
+    ctx.arc(cx, sunY, Math.min(W, H) * 0.12, 0, 6.2832);
+    ctx.fill();
+    // scanlines across the sun
+    ctx.fillStyle = "#07060c";
+    for (let i = 0; i < 7; i++) {
+      const yy = sunY - H * 0.02 + i * (H * 0.022);
+      ctx.fillRect(cx - W * 0.14, yy, W * 0.28, 2.2 * DPR + i * 0.7 * DPR);
+    }
+
+    // floor
+    const p = ctx.createLinearGradient(0, horizon, 0, H);
+    p.addColorStop(0, "rgba(78,240,210,0.10)");
+    p.addColorStop(1, "rgba(7,6,12,0)");
+    ctx.fillStyle = p;
+    ctx.fillRect(0, horizon, W, H - horizon);
+
+    ctx.lineWidth = 1 * DPR;
+    const speed = (t * 0.00055) % 1;
+    // horizontal lines, perspective spaced
+    for (let i = 0; i < 26; i++) {
+      const f = (i + speed) / 26;
+      const y = horizon + Math.pow(f, 2.6) * (H - horizon) * 1.15;
+      if (y > H) continue;
+      ctx.strokeStyle = `rgba(78,240,210,${0.05 + f * 0.28})`;
+      ctx.beginPath();
+      ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    // vanishing-point lines
+    for (let i = -14; i <= 14; i++) {
+      ctx.strokeStyle = `rgba(139,92,255,${0.16 - Math.abs(i) * 0.008})`;
+      ctx.beginPath();
+      ctx.moveTo(cx + i * (W / 14), H * 1.15);
+      ctx.lineTo(cx + i * (W / 200), horizon);
+      ctx.stroke();
+    }
+  }
+
+  function drawOrbits(dt) {
+    ctx.fillStyle = "rgba(7,6,12,0.22)";
+    ctx.fillRect(0, 0, W, H);
+    const cx = W * (0.5 + (mouse.x - 0.5) * 0.18);
+    const cy = H * (0.5 + (mouse.y - 0.5) * 0.18);
+    const base = Math.min(W, H) * 0.075;
+
+    const rings = 7;
+    for (let i = 0; i < rings; i++) {
+      const rx = base * (1.1 + i * 0.62), ry = rx * 0.42;
+      const tilt = Math.sin(t * 0.00025 + i * 0.5) * 0.35;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(tilt);
+      ctx.strokeStyle = `rgba(${i % 2 ? "139,92,255" : "78,240,210"},${0.16 - i * 0.012})`;
+      ctx.lineWidth = 1.2 * DPR;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, 0, 6.2832);
+      ctx.stroke();
+
+      const n = 3 + i;
+      const spin = t * (0.00055 + i * 0.00013) * (i % 2 ? -1 : 1);
+      for (let k = 0; k < n; k++) {
+        const a = spin + (k / n) * 6.2832;
+        const x = Math.cos(a) * rx, y = Math.sin(a) * ry;
+        const size = (2.6 - i * 0.18) * DPR;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, size * 7);
+        g.addColorStop(0, COLORS[(i + k) % COLORS.length]);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, size * 7, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = "#fff";
+        ctx.beginPath(); ctx.arc(x, y, size * 0.8, 0, 6.2832); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // core
+    const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, base * 1.5);
+    core.addColorStop(0, "rgba(255,255,255,0.95)");
+    core.addColorStop(0.35, "rgba(78,240,210,0.55)");
+    core.addColorStop(1, "rgba(139,92,255,0)");
+    ctx.fillStyle = core;
+    ctx.beginPath(); ctx.arc(cx, cy, base * 1.5, 0, 6.2832); ctx.fill();
+  }
+
+  function drawGlitch(dt) {
+    // chesterfield-ish flowing bands, occasionally torn into blocks
+    ctx.fillStyle = "#07060c";
+    ctx.fillRect(0, 0, W, H);
+
+    const bands = 46;
+    const h = H / bands;
+    for (let i = 0; i < bands; i++) {
+      const ph = t * 0.0009 + i * 0.35;
+      const shift = Math.sin(ph) * W * 0.12 + Math.cos(ph * 1.7) * W * 0.05;
+      const grad = ctx.createLinearGradient(0, 0, W, 0);
+      grad.addColorStop(0, "rgba(139,92,255,0.55)");
+      grad.addColorStop(0.5, "rgba(78,240,210,0.45)");
+      grad.addColorStop(1, "rgba(255,77,148,0.55)");
+      ctx.fillStyle = grad;
+      ctx.globalAlpha = 0.22 + 0.5 * Math.abs(Math.sin(ph * 0.7));
+      ctx.fillRect(-W * 0.2 + shift, i * h, W * 1.4, h * 0.72);
+    }
+    ctx.globalAlpha = 1;
+
+    // tear a few horizontal slices sideways, more when the pointer is pressed
+    const tears = 3 + Math.round(mouse.down * 6);
+    for (let k = 0; k < tears; k++) {
+      const y = ((Math.sin(t * 0.0007 + k * 2.1) * 0.5 + 0.5) * H) | 0;
+      const hgt = (4 + Math.random() * 18) * DPR;
+      const dx = (Math.random() - 0.5) * W * 0.14;
+      try {
+        const slice = ctx.getImageData(0, y, W, hgt);
+        ctx.putImageData(slice, dx, y);
+      } catch (e) { /* tainted or too big: skip this tear */ }
+    }
+
+    // scanlines
+    ctx.globalAlpha = 0.10;
+    ctx.fillStyle = "#000";
+    for (let y = 0; y < H; y += 4 * DPR) ctx.fillRect(0, y, W, 1.4 * DPR);
+    ctx.globalAlpha = 1;
+  }
+
+  function drawRings(dt) {
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const r = rings[i];
+      r.r += dt * 0.55 * Math.min(W, H) * 0.0025;
+      r.life -= dt * 0.0011;
+      if (r.life <= 0) { rings.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(r.life, 0) * 0.6;
+      ctx.strokeStyle = r.c;
+      ctx.lineWidth = 2.2 * DPR * r.life;
+      ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, 6.2832); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------- loop ---------- */
+  let last = performance.now();
+  let raf = 0;
+  function frame(now) {
+    const dt = Math.min(now - last, 48);
+    last = now;
+    if (!paused) t += dt;
+
+    // ease the pointer
+    mouse.x += (mouse.tx - mouse.x) * 0.06;
+    mouse.y += (mouse.ty - mouse.y) * 0.06;
+
+    if (mode === "nebula") drawNebula(dt);
+    else if (mode === "grid") drawGrid(dt);
+    else if (mode === "orbits") drawOrbits(dt);
+    else drawGlitch(dt);
+
+    drawRings(dt);
+    if (!paused) raf = requestAnimationFrame(frame);
+  }
+  function loop() {
+    cancelAnimationFrame(raf);
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+
+  /* ---------- clock ---------- */
+  const clock = document.getElementById("clock");
+  const dateEl = document.getElementById("date");
+  function tick() {
+    const d = new Date();
+    clock.textContent = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    dateEl.innerHTML = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) +
+      " · <b>@SemiBotPlays</b>";
+  }
+  tick();
+  setInterval(tick, 1000 * 10);
+
+  // pause when the tab is hidden: a wallpaper should not burn a battery
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { cancelAnimationFrame(raf); }
+    else if (!paused) loop();
+  });
+
+  loop();
+})();
+</script>
+</body>
+</html>
