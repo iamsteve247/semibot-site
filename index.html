@@ -960,20 +960,22 @@ window.SEMIBOT_DATA = SNAPSHOT;
       if (img.dataset.fixed) return;
       const id = img.dataset.ytid;
       const step = parseInt(img.dataset.step || "0", 10);
+      const current = img.getAttribute("src") || "";
       const sources = [
         img.dataset.src || "",
         `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
         `https://i.ytimg.com/vi/${id}/sddefault.jpg`,
         `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
         `https://i.ytimg.com/vi/${id}/mqdefault.jpg`,
-      ].filter(Boolean);
-      const next = step + 1;
+      ].filter(Boolean).filter(u => u !== current);
+      const next = step;
       if (next < sources.length) {
         img.dataset.step = String(next);
         img.dataset.src = sources[next];
         img.src = sources[next];
         // decoded from cache without firing onload: show it ourselves
         if (img.complete && img.naturalWidth > 0) img.classList.add("loaded");
+        setTimeout(() => { if (img.complete && img.naturalWidth > 0) img.classList.add("loaded"); }, 400);
       } else {
         img.dataset.fixed = "1";
         const holder = img.closest(".thumb") || img.closest(".short");
