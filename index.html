@@ -952,6 +952,9 @@ window.SEMIBOT_DATA = SNAPSHOT;
   // never shows an empty box: we try the scraped URL, then YouTube's own copies.
   function fixThumbs() {
     $$("img[data-ytid]").forEach(img => {
+      // a finished image that never fired onload (lazy cards scrolled back into view,
+      // or a cached decode) still counts as loaded
+      if (img.complete && img.naturalWidth > 0) { img.classList.add("loaded"); return; }
       // already showing a real image: leave it alone
       if (img.complete && img.naturalWidth > 0) { img.classList.add("loaded"); return; }
       if (img.dataset.fixed) return;
@@ -1017,6 +1020,8 @@ window.SEMIBOT_DATA = SNAPSHOT;
     renderStreams(d.streams);
     renderPlaylists(d.playlists);
     fixThumbs();
+    setTimeout(fixThumbs, 1500);
+    setTimeout(fixThumbs, 4000);
   }
 
   /* ---------- fetch loop ---------- */
