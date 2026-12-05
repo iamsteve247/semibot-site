@@ -726,7 +726,7 @@ window.SEMIBOT_DATA = SNAPSHOT;
         ${id ? `data-embed="${esc(id)}" data-title="${esc(v.title)}" data-sub="${esc(v.views || "")} views · ${esc(v.age || "")}"` : ""}>
       <div class="thumb">
         <img src="${esc(thumbUrl(v, true))}" data-ytid="${esc(id)}" data-src="${esc(v.thumb || "")}"
-             alt="${esc(v.title)} thumbnail" loading="lazy" decoding="async"
+             alt="${esc(v.title)} thumbnail" loading="eager" decoding="async"
              onload="this.classList.add('loaded')" onerror="window.SemiBotThumb&&window.SemiBotThumb(this)">
         <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         ${v.duration ? `<span class="dur">${esc(v.duration)}</span>` : ""}
@@ -744,7 +744,7 @@ window.SEMIBOT_DATA = SNAPSHOT;
     return `<a class="short" href="${esc(s.url || "#")}" target="_blank" rel="noopener" style="transition-delay:${Math.min(i * 20, 220)}ms"
       ${s.id ? `data-embed="${esc(s.id)}" data-vertical="1" data-title="${esc(s.title)}" data-sub="${esc(s.views || "")}"` : ""}>
       <img src="${esc(thumbUrl(s, false))}" data-ytid="${esc(s.id || "")}" data-src="${esc(s.thumb || "")}"
-           alt="${esc(s.title)} thumbnail" loading="lazy" decoding="async"
+           alt="${esc(s.title)} thumbnail" loading="eager" decoding="async"
            onload="this.classList.add('loaded')" onerror="window.SemiBotThumb&&window.SemiBotThumb(this)">
       <div class="splay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
       <div class="st"><b>${esc(s.title || "Short")}</b><small>${esc(s.views || "")}</small></div>
