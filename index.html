@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SemiBot — Roblox, Chaos &amp; Voice Acting | @SemiBotPlays</title>
+<meta name="description" content="SemiBot (@SemiBotPlays) — Roblox, horror mods, edits and voice acting. Live channel stats, real thumbnails and the latest uploads, pulled from YouTube in real time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Archivo+Black&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* shared styles for the SemiBot site */
+:root{
+  --ink:#07060c; --ink-2:#0d0b17; --panel:#120f20;
+  --line:rgba(255,255,255,.10); --line-hot:rgba(255,255,255,.22);
+  --text:#f4f1ff; --muted:#a7a1c4;
+  --cyan:#4ef0d2; --violet:#8b5cff; --pink:#ff4d94; --amber:#ffc24b;
+  --radius:18px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--text);
+  font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(900px 600px at 80% -10%, rgba(139,92,255,.28), transparent 60%),
+    radial-gradient(700px 500px at 5% 10%, rgba(78,240,210,.14), transparent 60%),
+    radial-gradient(600px 500px at 50% 100%, rgba(255,77,148,.12), transparent 60%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.28;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+.wrap{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--cyan);color:#04110e}
+img{display:block;max-width:100%}
+
+/* ---------- nav ---------- */
+header.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:16px clamp(16px,4vw,40px);
+  backdrop-filter:blur(14px);background:rgba(7,6,12,.55);
+  border-bottom:1px solid transparent;transition:border-color .3s,background .3s;
+}
+header.nav.scrolled{border-bottom-color:var(--line);background:rgba(7,6,12,.82)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.02em}
+.brand .mark{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;overflow:hidden;
+  background:conic-gradient(from 200deg,var(--violet),var(--cyan),var(--pink),var(--violet));
+  color:#06050b;font-family:"Archivo Black",sans-serif;font-size:15px;flex:0 0 auto;
+  box-shadow:0 0 22px rgba(139,92,255,.55);
+}
+.brand .mark img{width:100%;height:100%;object-fit:cover}
+.brand span small{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.22em;color:var(--muted);font-weight:400;text-transform:uppercase}
+nav.links{display:flex;gap:26px;font-size:13.5px;color:var(--muted);font-weight:500}
+nav.links a{position:relative;padding:4px 0;transition:color .2s}
+nav.links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:var(--cyan);transition:width .25s}
+nav.links a:hover,nav.links a.on{color:var(--text)}
+nav.links a:hover::after,nav.links a.on::after{width:100%}
+@media(max-width:900px){nav.links{display:none}}
+.nav-right{display:flex;align-items:center;gap:10px}
+.live-pill{
+  display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.03);
+  white-space:nowrap;
+}
+.live-pill b{color:var(--cyan);font-weight:700}
+.live-pill.stale b{color:var(--amber)}
+.live-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
+.live-pill.stale .dot{background:var(--amber)}
+@media(max-width:620px){.live-pill{display:none}}
+
+.btn{
+  display:inline-flex;align-items:center;gap:9px;border-radius:999px;
+  padding:11px 20px;font-size:13.5px;font-weight:700;letter-spacing:.01em;
+  border:1px solid var(--line-hot);background:rgba(255,255,255,.04);color:var(--text);
+  transition:transform .18s,background .2s,border-color .2s,box-shadow .25s;cursor:pointer;
+  font-family:inherit;
+}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.4)}
+.btn.primary{
+  background:linear-gradient(100deg,var(--cyan),#7bd8ff 45%,var(--violet));color:#07060c;border:none;
+  box-shadow:0 8px 30px rgba(78,240,210,.25);
+}
+.btn.primary:hover{box-shadow:0 12px 40px rgba(78,240,210,.42)}
+.btn.yt{background:linear-gradient(100deg,#ff3d3d,#ff6a3d);color:#fff;border:none}
+.btn.sm{padding:8px 15px;font-size:12.5px}
+
+/* ---------- sections ---------- */
+section{padding:clamp(64px,9vw,120px) clamp(16px,4vw,40px);position:relative;z-index:2}
+.inner{max-width:var(--max);margin:0 auto}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:44px}
+.kicker{
+  font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:10px;
+}
+.kicker::before{content:"";width:26px;height:1px;background:var(--cyan)}
+h2.sec{
+  font-family:"Archivo Black",sans-serif;font-size:clamp(30px,5.2vw,58px);line-height:.98;
+  letter-spacing:-.035em;margin:14px 0 0;text-transform:uppercase;
+}
+.sec-note{color:var(--muted);font-size:14px;max-width:380px;line-height:1.6}
+.grad{background:linear-gradient(96deg,var(--cyan),#9ef7ff 30%,var(--violet) 66%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(78,240,210,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(78,240,210,0)}100%{box-shadow:0 0 0 0 rgba(78,240,210,0)}}
+
+/* ---------- video cards ---------- */
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.vgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.vgrid{grid-template-columns:1fr}}
+.vcard{
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--ink-2);
+  display:flex;flex-direction:column;transition:transform .28s,border-color .28s,box-shadow .28s;
+  position:relative;
+}
+.vcard:hover{transform:translateY(-6px);border-color:rgba(78,240,210,.45);box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#15122a}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s,opacity .4s;opacity:0}
+  .thumb img.loaded{opacity:1}
+  .thumb.dark{background:#0b0a14;border:1px dashed rgba(255,255,255,.16)}
+.vcard:hover .thumb img{transform:scale(1.05)}
+.thumb::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(7,6,12,.75))}
+.thumb .play{
+  position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;z-index:3;
+  background:rgba(7,6,12,.55);border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;
+  backdrop-filter:blur(6px);transform:scale(.85);opacity:0;transition:.28s;
+}
+.vcard:hover .thumb .play{opacity:1;transform:scale(1)}
+.thumb .play svg{width:18px;height:18px;fill:#fff;margin-left:3px}
+.thumb .dur{position:absolute;right:10px;bottom:10px;z-index:3;font-family:"JetBrains Mono",monospace;font-size:10.5px;background:rgba(7,6,12,.82);padding:3px 7px;border-radius:6px;border:1px solid var(--line)}
+.vbody{padding:15px 16px 17px;display:flex;flex-direction:column;gap:9px;flex:1}
+.vtitle{font-weight:700;font-size:14.5px;line-height:1.35;letter-spacing:-.01em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vmeta{display:flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);letter-spacing:.06em;margin-top:auto;flex-wrap:wrap}
+.tag{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border-radius:5px;border:1px solid var(--line-hot);color:var(--muted)}
+.tag.forsaken{color:#c9b6ff;border-color:rgba(139,92,255,.5);background:rgba(139,92,255,.1)}
+.tag.voice{color:#ffc9de;border-color:rgba(255,77,148,.45);background:rgba(255,77,148,.1)}
+.tag.other{color:#9ef7ff;border-color:rgba(78,240,210,.45);background:rgba(78,240,210,.08)}
+.tag.edit{color:#ffe0a3;border-color:rgba(255,194,75,.45);background:rgba(255,194,75,.1)}
+.tag.live{color:#ff9f9f;border-color:rgba(255,61,61,.5);background:rgba(255,61,61,.12)}
+
+/* ---------- shorts ---------- */
+.shorts-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+@media(max-width:1100px){.shorts-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.shorts-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.shorts-grid{grid-template-columns:repeat(2,1fr)}}
+.short{
+  position:relative;border-radius:14px;overflow:hidden;aspect-ratio:9/16;border:1px solid var(--line);
+  display:flex;align-items:flex-end;padding:14px;transition:transform .25s,border-color .25s;background:#141026;
+}
+.short:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.short img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s;opacity:0}
+  .short img.loaded{opacity:1}
+  .short.black img.loaded{opacity:1;background:#0b0a14}
+
+/* ---------- embedded player (lightbox) ---------- */
+.player-modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
+  padding:clamp(12px,3vw,40px);background:rgba(4,3,9,.86);backdrop-filter:blur(10px)}
+.player-modal.open{display:flex;animation:fadeIn .2s ease-out}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.player-box{width:min(1180px,100%);max-height:100%;display:flex;flex-direction:column;gap:14px;position:relative}
+.player-frame{position:relative;width:100%;background:#000;border:1px solid var(--line-hot);border-radius:16px;
+  overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.75)}
+.player-frame.vertical{width:min(430px,100%);margin:0 auto;aspect-ratio:9/16}
+.player-frame:not(.vertical){aspect-ratio:16/9}
+.player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+.player-meta h3{margin:0;font-size:16px;letter-spacing:-.01em;font-weight:700;line-height:1.35}
+.player-meta .pm-sub{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);letter-spacing:.1em}
+.player-close{position:absolute;top:-8px;right:-8px;z-index:3;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line-hot);background:rgba(7,6,12,.9);color:var(--text);font-size:20px;line-height:1;
+  cursor:pointer;display:grid;place-items:center;transition:.2s}
+.player-close:hover{background:var(--pink);color:#fff;transform:rotate(90deg)}
+@media(max-width:700px){.player-close{top:-46px;right:0}}
+
+/* ---------- featured player on the home page ---------- */
+.feature{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(18px,3vw,34px);align-items:stretch}
+@media(max-width:960px){.feature{grid-template-columns:1fr}}
+.feature-frame{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line-hot);
+  background:#000;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.feature-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.feature-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.feature-side .fs-label{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--cyan)}
+.feature-side h3{margin:2px 0 4px;font-family:"Archivo Black",sans-serif;font-size:clamp(20px,2.6vw,28px);
+  line-height:1.05;letter-spacing:-.02em;text-transform:uppercase}
+.feature-side .fs-title{font-size:14.5px;font-weight:700;line-height:1.35}
+.fs-list{display:flex;flex-direction:column;gap:6px;margin-top:8px;overflow:auto;max-height:330px;padding-right:4px}
+.fs-item{display:flex;gap:10px;align-items:center;padding:7px;border-radius:10px;border:1px solid transparent;
+  cursor:pointer;transition:.18s;background:none;text-align:left;color:inherit;font:inherit;width:100%}
+.fs-item:hover{background:rgba(255,255,255,.05)}
+.fs-item.active{border-color:rgba(78,240,210,.5);background:rgba(78,240,210,.08)}
+.fs-item img{width:74px;height:42px;border-radius:6px;object-fit:cover;flex:0 0 auto;background:#15122a}
+.fs-item span{font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fs-item small{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted);margin-top:3px}
+.short:hover img{transform:scale(1.06)}
+.short::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,12,.15) 0%,transparent 30%,rgba(7,6,12,.92) 100%);z-index:1}
+.short .st{position:relative;z-index:2}
+.short b{font-size:12.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.short small{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted);margin-top:5px}
+.short .splay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.8);width:44px;height:44px;border-radius:50%;background:rgba(7,6,12,.5);border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;z-index:2;opacity:0;transition:.25s}
+.short:hover .splay{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.short .splay svg{width:15px;height:15px;fill:#fff;margin-left:2px}
+
+/* ---------- misc ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{
+  font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+  color:var(--muted);cursor:pointer;transition:.2s;font-family:inherit;
+}
+.chip:hover{color:var(--text);border-color:var(--line-hot)}
+.chip.active{background:var(--text);color:#07060c;border-color:var(--text);font-weight:700}
+.skel{border-radius:16px;background:linear-gradient(100deg,#131024 30%,#1c1834 50%,#131024 70%);background-size:200% 100%;animation:sk 1.4s infinite;min-height:120px}
+@keyframes sk{to{background-position:-200% 0}}
+.empty{border:1px dashed var(--line-hot);border-radius:16px;padding:40px;text-align:center;color:var(--muted);font-size:14px}
+footer{
+  padding:44px clamp(16px,4vw,40px) 60px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;
+  font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);letter-spacing:.06em;position:relative;z-index:2;
+}
+footer a:hover{color:var(--cyan)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.9,.2,1),transform .8s cubic-bezier(.2,.9,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+</style>
+<!-- saved channel snapshot: the page fills itself even on a plain static host -->
+
+<style>
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:140px clamp(16px,4vw,40px) 40px;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0;
+    background:radial-gradient(circle at 50% 42%, rgba(139,92,255,.35), transparent 58%),linear-gradient(180deg,#0a0814 0%, #07060c 70%)}
+  .hero-bg::before{content:"";position:absolute;inset:0;background-image:var(--banner,none);
+    background-size:cover;background-position:center;opacity:.22;
+    mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 78%);
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 78%)}
+  .grid-floor{position:absolute;left:-25%;right:-25%;bottom:-12%;height:62%;z-index:0;
+    background-image:linear-gradient(rgba(78,240,210,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,255,.20) 1px,transparent 1px);
+    background-size:70px 70px;transform:perspective(420px) rotateX(66deg);
+    mask-image:linear-gradient(to top,rgba(0,0,0,.95),transparent 78%);
+    -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.95),transparent 78%);animation:floor 14s linear infinite}
+  @keyframes floor{to{background-position:0 70px,70px 0}}
+  .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;z-index:0;animation:float 12s ease-in-out infinite}
+  .orb.a{width:320px;height:320px;background:var(--cyan);top:16%;left:8%}
+  .orb.b{width:380px;height:380px;background:var(--pink);top:26%;right:4%;animation-delay:-4s}
+  .orb.c{width:260px;height:260px;background:var(--violet);top:8%;left:48%;animation-delay:-8s}
+  @keyframes float{50%{transform:translate3d(0,-30px,0) scale(1.08)}}
+  .hero-inner{position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;
+    font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);
+    border:1px solid rgba(78,240,210,.35);border-radius:999px;padding:7px 14px;background:rgba(78,240,210,.06)}
+  h1.mega{font-family:"Archivo Black",sans-serif;font-size:clamp(58px,13.5vw,190px);line-height:.86;
+    letter-spacing:-.045em;margin:22px 0 0;text-transform:uppercase}
+  h1.mega .line{display:block;overflow:hidden}
+  h1.mega .line>span{display:block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.9,.2,1) forwards}
+  h1.mega .line:nth-child(2)>span{animation-delay:.12s}
+  @keyframes rise{to{transform:translateY(0)}}
+  .outline{-webkit-text-stroke:2px rgba(244,241,255,.55);color:transparent}
+  .hero-sub{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:26px;color:var(--muted);
+    font-size:clamp(14px,1.5vw,17px);max-width:660px;line-height:1.55}
+  .hero-sub b{color:var(--text)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .scroll-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;
+    font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.3em;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;gap:8px}
+  .scroll-hint i{display:block;width:1px;height:34px;background:linear-gradient(var(--muted),transparent);animation:drop 1.8s infinite}
+  @keyframes drop{0%{opacity:0;transform:scaleY(.2)}50%{opacity:1}100%{opacity:0;transform:scaleY(1)}}
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.025);
+    overflow:hidden;padding:14px 0;position:relative;z-index:2}
+  .ticker-track{display:flex;gap:44px;width:max-content;animation:marquee 32s linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker-track span{font-family:"Archivo Black",sans-serif;font-size:clamp(18px,2.6vw,30px);letter-spacing:-.01em;
+    text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(244,241,255,.32);white-space:nowrap}
+  .ticker-track span.hot{color:var(--cyan);-webkit-text-stroke:0}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .stat{background:var(--ink-2);padding:clamp(20px,3vw,34px);transition:background .25s}
+  .stat:hover{background:var(--panel)}
+  .stat b{display:block;font-family:"Archivo Black",sans-serif;font-size:clamp(26px,4.4vw,46px);letter-spacing:-.03em;line-height:1}
+  .stat small{display:block;margin-top:10px;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .goal{margin-top:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(160deg,rgba(139,92,255,.14),rgba(255,255,255,.02) 45%,rgba(78,240,210,.08));
+    padding:clamp(22px,3.4vw,36px);position:relative;overflow:hidden}
+  .goal-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px}
+  .goal h3{margin:0;font-family:"Archivo Black",sans-serif;font-size:clamp(19px,2.6vw,26px);letter-spacing:-.02em;text-transform:uppercase}
+  .goal .pct{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--cyan)}
+  .track{height:12px;border-radius:999px;background:rgba(255,255,255,.08);margin:22px 0 16px;overflow:hidden}
+  .fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));
+    box-shadow:0 0 26px rgba(139,92,255,.6);transition:width 1.6s cubic-bezier(.2,.9,.2,1)}
+  .milestones{display:flex;justify-content:space-between;gap:8px;font-family:"JetBrains Mono",monospace;
+    font-size:10.5px;letter-spacing:.12em;color:var(--muted);flex-wrap:wrap}
+  .milestones .done{color:var(--cyan)}
+  .milestones .big{color:var(--amber)}
+  .about{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,54px);align-items:start}
+  @media(max-width:900px){.about{grid-template-columns:1fr}}
+  .quote{font-size:clamp(17px,2.3vw,25px);line-height:1.45;letter-spacing:-.02em;font-weight:500;margin:0 0 22px;color:var(--text)}
+  .about p{color:var(--muted);line-height:1.75;font-size:14.5px}
+  .facts{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--ink-2)}
+  .fact{display:flex;justify-content:space-between;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px}
+  .fact:last-child{border-bottom:0}
+  .fact span{color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .fact b{font-weight:700;text-align:right}
+  .plist{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:900px){.plist{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.plist{grid-template-columns:1fr}}
+  .pl{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ink-2);
+    display:flex;align-items:center;gap:14px;transition:.25s;padding-right:18px}
+  .pl:hover{border-color:var(--line-hot);background:var(--panel);transform:translateY(-3px)}
+  .plthumb{width:104px;height:70px;object-fit:cover;flex:0 0 auto;opacity:0;transition:opacity .4s}
+  .plthumb.loaded{opacity:1}
+  .plinfo{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+  .plinfo b{font-size:14px;letter-spacing:-.01em;line-height:1.3}
+  .plinfo small{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+  .plarrow{color:var(--muted);transition:.2s}
+  .pl:hover .plarrow{color:var(--cyan);transform:translate(2px,-2px)}
+  .socials{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:900px){.socials{grid-template-columns:repeat(2,1fr)}}
+  .soc{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--ink-2);
+    display:flex;flex-direction:column;gap:10px;transition:.25s}
+  .soc:hover{transform:translateY(-4px);border-color:var(--cyan);background:var(--panel)}
+  .soc .fav{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.06);padding:5px}
+  .soc b{font-size:14px}
+  .soc small{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .soc .arrow{margin-left:auto;color:var(--muted);transition:.2s}
+  .soc:hover .arrow{color:var(--cyan);transform:translate(3px,-3px)}
+  .cta{border:1px solid var(--line);border-radius:26px;padding:clamp(30px,5vw,64px);text-align:center;
+    background:radial-gradient(circle at 50% 0%,rgba(139,92,255,.28),transparent 62%),var(--ink-2);position:relative;overflow:hidden}
+  .cta h2{font-family:"Archivo Black",sans-serif;font-size:clamp(28px,5.6vw,62px);line-height:.95;
+    letter-spacing:-.04em;margin:0 0 16px;text-transform:uppercase}
+  .cta p{color:var(--muted);max-width:520px;margin:0 auto 28px;line-height:1.6;font-size:14.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="nav" id="nav">
+  <a class="brand" href="semibot-watch-here.html">
+    <span class="mark" id="brandMark">SB</span>
+    <span>SEMIBOT<small>@SemiBotPlays</small></span>
+  </a>
+  <nav class="links">
+    <a href="semibot-watch-here.html#stats">Stats</a>
+    <a href="semibot-watch-here.html#videos">Videos</a>
+    <a href="semibot-shorts-here.html">Shorts</a>
+    <a href="semibot-watch-here.html#streams">Streams</a>
+    <a href="semibot-watch-here.html#about">About</a>
+    <a href="semibot-watch-here.html#links">Links</a>
+  </nav>
+  <div class="nav-right">
+    <span class="live-pill" id="livePill"><span class="dot"></span><b>live data</b></span>
+    <a class="btn yt sm" href="https://www.youtube.com/@SemiBotPlays?sub_confirmation=1" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.9-.5-5.8a3 3 0 0 0-2.1-2.1C18.5 3.6 12 3.6 12 3.6s-6.5 0-8.4.5A3 3 0 0 0 1.5 6.2C1 8.1 1 12 1 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 8.4.5 8.4.5s6.5 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.9 23 12 23 12zM9.8 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+      Subscribe
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+  <div class="grid-floor"></div>
+
+  <div class="hero-inner">
+    <span class="eyebrow" id="hEyebrow"><i class="dot-live"></i> loading live channel data…</span>
+    <h1 class="mega">
+      <span class="line"><span>SEMI</span></span>
+      <span class="line"><span class="grad">BOT</span><span class="outline"> PLAYS</span></span>
+    </h1>
+    <div class="hero-sub">
+      <p style="margin:0">Roblox chaos, horror mods, voice acting and edits — <b><span id="hVids">—</span> uploads</b>, <b><span id="hViews">—</span> views</b>, and a 1K subscriber goal in sight.</p>
+    </div>
+    <div class="hero-cta">
+      <a class="btn primary" href="https://www.youtube.com/@SemiBotPlays?sub_confirmation=1" target="_blank" rel="noopener">Watch the channel →</a>
+      <a class="btn" href="semibot-shorts-here.html">Shorts page</a>
+      <a class="btn" href="https://discord.gg/38Q2jJxrqZ" target="_blank" rel="noopener">Join the Discord</a>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL<i></i></div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Roblox</span><span class="hot">Forsaken</span><span>Voice Acting</span><span class="hot">Edits</span><span>Horror Mods</span><span class="hot">GTA V</span><span>Live Streams</span><span class="hot">1K Goal</span>
+    <span>Roblox</span><span class="hot">Forsaken</span><span>Voice Acting</span><span class="hot">Edits</span><span>Horror Mods</span><span class="hot">GTA V</span><span>Live Streams</span><span class="hot">1K Goal</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">The numbers</div>
+        <h2 class="sec">Built upload<br>by upload</h2>
+      </div>
+      <p class="sec-note">Pulled straight off the YouTube channel and refreshed every couple of minutes — no hand-typed numbers.</p>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b data-stat="subs">0</b><small>Subscribers</small></div>
+      <div class="stat"><b data-stat="videos">0</b><small>Videos</small></div>
+      <div class="stat"><b data-stat="views">0</b><small>Total views</small></div>
+      <div class="stat"><b data-stat="playlists">0</b><small>Playlists</small></div>
+    </div>
+
+    <div class="goal reveal">
+      <div class="goal-top">
+        <h3>Road to 1K subscribers</h3>
+        <div class="pct" id="goalPct">—</div>
+      </div>
+      <div class="track"><div class="fill" id="goalFill"></div></div>
+      <div class="milestones">
+        <span class="done">✔ 10</span><span class="done">✔ 30</span><span class="done">✔ 50</span>
+        <span class="done">✔ 60</span><span class="done">✔ 70</span><span class="done">✔ 80</span>
+        <span class="done">✔ 90</span><span class="big">🔒 1,000</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PLAYER -->
+<section id="watch" style="padding-top:0">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">Now playing</div>
+        <h2 class="sec">Watch<br>right here</h2>
+      </div>
+      <p class="sec-note">The latest upload loads in a real player — pick another from the list and it swaps in, no trip to YouTube.</p>
+    </div>
+    <div class="feature reveal">
+      <div class="feature-frame" id="featureFrame"></div>
+      <div class="feature-side">
+        <span class="fs-label">Latest from the channel</span>
+        <div class="fs-title" id="featureTitle">Loading…</div>
+        <div class="pm-sub" id="featureSub" style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);letter-spacing:.1em"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px">
+          <a class="btn primary sm" id="featureOpen" href="https://www.youtube.com/@SemiBotPlays/videos" target="_blank" rel="noopener">Play big ⤢</a>
+          <a class="btn sm" href="https://www.youtube.com/@SemiBotPlays/videos" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        </div>
+        <span class="fs-label" style="margin-top:6px">More uploads</span>
+        <div class="fs-list" id="featureList">
+          <div class="skel" style="height:56px"></div>
+          <div class="skel" style="height:56px"></div>
+          <div class="skel" style="height:56px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">Latest uploads</div>
+        <h2 class="sec">The video<br>vault</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+        <span class="sec-note" id="vCount" style="text-align:right">loading…</span>
+        <a class="btn sm" href="https://www.youtube.com/@SemiBotPlays/videos" target="_blank" rel="noopener">All uploads on YouTube →</a>
+      </div>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="chip active" data-f="all">All</button>
+      <button class="chip" data-f="forsaken">Forsaken</button>
+      <button class="chip" data-f="voice">Voice acting</button>
+      <button class="chip" data-f="other">Other games</button>
+      <button class="chip" data-f="edit">Edits &amp; short</button>
+    </div>
+
+    <div class="vgrid" id="vgrid">
+      <div class="skel" style="height:240px"></div>
+      <div class="skel" style="height:240px"></div>
+      <div class="skel" style="height:240px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SHORTS TEASER -->
+<section id="shorts-teaser" style="padding-top:0">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">Shorts &amp; edits</div>
+        <h2 class="sec">Quick hits</h2>
+      </div>
+      <a class="btn primary sm" href="semibot-shorts-here.html">Open the Shorts page →</a>
+    </div>
+    <div class="shorts-grid reveal" id="shortsGrid">
+      <div class="skel" style="aspect-ratio:9/16"></div>
+      <div class="skel" style="aspect-ratio:9/16"></div>
+      <div class="skel" style="aspect-ratio:9/16"></div>
+      <div class="skel" style="aspect-ratio:9/16"></div>
+      <div class="skel" style="aspect-ratio:9/16"></div>
+      <div class="skel" style="aspect-ratio:9/16"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STREAMS -->
+<section id="streams" style="padding-top:0">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">Live &amp; past streams</div>
+        <h2 class="sec">Uncut<br>and unedited</h2>
+      </div>
+      <a class="btn sm" href="https://www.youtube.com/@SemiBotPlays/streams" target="_blank" rel="noopener">All streams →</a>
+    </div>
+    <div class="vgrid" id="streamGrid">
+      <div class="skel" style="height:240px"></div>
+      <div class="skel" style="height:240px"></div>
+      <div class="skel" style="height:240px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner about">
+    <div class="reveal">
+      <div class="kicker">Who is this guy</div>
+      <h2 class="sec" style="margin-bottom:26px">One guy,<br>a lot of chaos</h2>
+      <p class="quote" id="bio">“Loading the channel bio…”</p>
+      <p>SemiBot runs on Roblox — Forsaken runs, voice-acting bits with friends, and whatever else looks fun that week — plus live streams of GTA V, horror mods and whatever his friends drag him into. Everything gets cut together with CapCut, mostly late at night.</p>
+      <p>The whole channel is a climb: goals unlocked at 10, 30, 50, 60, 70, 80 and 90 subscribers, with the big one still locked at 1,000. New uploads land most weeks, and streams pop up whenever he's online.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px">
+        <a class="btn primary" href="https://www.youtube.com/@SemiBotPlays?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+        <a class="btn" href="https://www.youtube.com/@SemiBotPlays/community" target="_blank" rel="noopener">Channel posts</a>
+      </div>
+    </div>
+    <div class="facts reveal" id="facts">
+      <div class="fact"><span>Loading</span><b>…</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYLISTS -->
+<section id="playlists">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">Find your lane</div>
+        <h2 class="sec">Playlists</h2>
+      </div>
+      <p class="sec-note">Every public playlist on the channel, with its real cover art.</p>
+    </div>
+    <div class="plist reveal" id="plist">
+      <div class="skel" style="height:72px"></div>
+      <div class="skel" style="height:72px"></div>
+      <div class="skel" style="height:72px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LINKS -->
+<section id="links">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">Everywhere else</div>
+        <h2 class="sec">Find SemiBot</h2>
+      </div>
+      <p class="sec-note">All the links from the channel's About page, live.</p>
+    </div>
+    <div class="socials reveal" id="socials">
+      <div class="skel" style="height:110px"></div>
+      <div class="skel" style="height:110px"></div>
+      <div class="skel" style="height:110px"></div>
+      <div class="skel" style="height:110px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-top:0">
+  <div class="inner">
+    <div class="cta reveal">
+      <div class="kicker" style="justify-content:center;margin-bottom:18px">Goal: 1,000 subs</div>
+      <h2>Be part of<br>the climb</h2>
+      <p><span id="hSubs">—</span> subscribers in. Hit subscribe, join the Discord, and catch the next stream live.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+        <a class="btn yt" href="https://www.youtube.com/@SemiBotPlays?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+        <a class="btn" href="https://discord.gg/38Q2jJxrqZ" target="_blank" rel="noopener">Join the Discord</a>
+        <a class="btn" href="https://patreon.com/c/NoobSemiBot" target="_blank" rel="noopener">Patreon</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© <span id="yr"></span> SemiBot · @SemiBotPlays — fan-made site, data from YouTube</div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap">
+    <a href="https://www.youtube.com/@SemiBotPlays" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://twitch.tv/semibot_plays" target="_blank" rel="noopener">Twitch</a>
+    <a href="https://discord.gg/38Q2jJxrqZ" target="_blank" rel="noopener">Discord</a>
+    <a href="https://tiktok.com/@semibot_plays" target="_blank" rel="noopener">TikTok</a>
+  </div>
+</footer>
+
+<!-- WATCH (embedded player) -->
+<div class="player-modal" id="playerModal" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="player-box">
+    <button class="player-close" id="playerClose" aria-label="Close player">×</button>
+    <div class="player-frame" id="playerFrame"></div>
+    <div class="player-meta">
+      <div>
+        <h3 id="playerTitle">SemiBot</h3>
+        <div class="pm-sub" id="playerSub">@SemiBotPlays</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn sm" id="playerLink" href="https://www.youtube.com/@SemiBotPlays" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        <a class="btn primary sm" href="https://www.youtube.com/@SemiBotPlays?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+
+/* baked-in channel data — this file needs no server, no API and no other file */
+const SNAPSHOT = {"handle": "@SemiBotPlays", "source": "youtube.com/@SemiBotPlays", "channel": {"name": "SemiBot", "avatar": "https://yt3.googleusercontent.com/kkvDZl-tU2NmN8yEMAu2l7-o0yEnGHPx-lju9oEUyv-pqVs3kRGlvjiuUxHSdFBgcMpgqSIivOo=s160-c-k-c0x00ffffff-no-rj", "handle": "@SemiBotPlays", "subs": "332 subscribers", "videoCount": "302 videos", "description": "Goals: 10🔓  30🔓    50 🔓   60  🔓    70  🔓 80  🔓90 🔓 And the Biggest One Of All 1K 🔒                                                                                                                                   i   Record Roblox Or go live while i am playing or i record other games or go live on them ", "views": "168,976 views", "joined": "Joined 19 Jun 2025", "channelUrl": "http://www.youtube.com/@SemiBotPlays", "links": [{"title": "Discord Link", "url": "https://discord.gg/38Q2jJxrqZ"}, {"title": "My Twitch", "url": "https://twitch.tv/semibot_plays"}, {"title": "My Steam Account", "url": "https://steamcommunity.com/profiles/76561199158069576"}, {"title": "What i edit with", "url": "https://capcut.com"}, {"title": "My TikTok", "url": "https://tiktok.com/@semibot_plays"}, {"title": "My roblox account", "url": "https://roblox.com/users/1663122651/profile"}, {"title": "My Roblox Group", "url": "https://roblox.com/share/g/1038840176"}, {"title": "Pateron ", "url": "https://patreon.com/c/NoobSemiBot"}], "banner": "https://yt3.googleusercontent.com/E8wQLjjVkigeZpMkzEfy-KzsWuFnwaR3TYN2V8vBAYVBC3IiSyyV3BCAYSGllRRrgMQxBeVX=w1707-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj"}, "videos": [{"id": "FxxujoTt9N0", "title": "Jim's Video Part 1", "views": "2", "age": "3 mo ago", "duration": "4:01", "thumb": "https://i.ytimg.com/vi/FxxujoTt9N0/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIEQoSzAP&rs=AOn4CLBG4hBszxEsukstoWuc32kV6TE7PQ", "url": "https://www.youtube.com/watch?v=FxxujoTt9N0"}, {"id": "2vDbphsB160", "title": "https://patreon.com/NoobSemiBot", "views": "3", "age": "3 mo ago", "duration": "0:04", "thumb": "https://i.ytimg.com/vi/2vDbphsB160/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLChAreV-Is-G1F8WpppFn80A-556A", "url": "https://www.youtube.com/watch?v=2vDbphsB160"}, {"id": "fn-yp1D3v8k", "title": "One Piece Meets Jujutsu Kaisen The Battle", "views": "9", "age": "4 mo ago", "duration": "0:55", "thumb": "https://i.ytimg.com/vi/fn-yp1D3v8k/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiVrYPTBhjg6gQg4KgB&rs=AOn4CLCG-w_-y8d0rNIPHANRSfOLQGkd_g&usqp=CBU", "url": "https://www.youtube.com/watch?v=fn-yp1D3v8k"}, {"id": "GKPpzeg0ar8", "title": "Jim Takes to the Skies in War Thunder", "views": "SemiBot", "age": "and DeadlyWish", "duration": "20:12", "thumb": "https://i.ytimg.com/vi/GKPpzeg0ar8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjSvcHRBhjg6gQg4KgB&rs=AOn4CLAZXzrvh87U2OREAfETmxTTLm01IQ&usqp=CBU", "url": "https://www.youtube.com/watch?v=GKPpzeg0ar8"}, {"id": "nyi5AFNXX84", "title": "Jim's Clones Cloned themselves", "views": "10", "age": "6 mo ago", "duration": "0:31", "thumb": "https://i.ytimg.com/vi/nyi5AFNXX84/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgoIFgofzAP&rs=AOn4CLCRwzvEwz60-UihgtZn9wSb4y7V-A", "url": "https://www.youtube.com/watch?v=nyi5AFNXX84"}, {"id": "pyIu9r6T_XI", "title": "Me Playing Horror Mods Part 1", "views": "30", "age": "6 mo ago", "duration": "24:35", "thumb": "https://i.ytimg.com/vi/pyIu9r6T_XI/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhGIFIocjAP&rs=AOn4CLCt77WPVDI5Lc1yx-yFusNlp4M3ow", "url": "https://www.youtube.com/watch?v=pyIu9r6T_XI"}, {"id": "ot6HzykBWgo", "title": "My Friend Pretends To Be Ai", "views": "9", "age": "6 mo ago", "duration": "41:11", "thumb": "https://i.ytimg.com/vi/ot6HzykBWgo/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgBzgWAAtAFigIMCAAQARglIGUoFzAP&rs=AOn4CLC_3AuyXp2a502bvtP_cFEFed0s5g", "url": "https://www.youtube.com/watch?v=ot6HzykBWgo"}, {"id": "3y6IMJqmqkE", "title": "My friend trolls as AI", "views": "39", "age": "6 mo ago", "duration": "41:11", "thumb": "https://i.ytimg.com/vi/3y6IMJqmqkE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiTqoLQBhjg6gQg4KgB&rs=AOn4CLB9WzkIljboVqjGqzJxf19LhFWPSA&usqp=CBU", "url": "https://www.youtube.com/watch?v=3y6IMJqmqkE"}, {"id": "LdmBDUDNr9Q", "title": "This Green Screen Trick Is Insane", "views": "14", "age": "1 yr ago", "duration": "0:25", "thumb": "https://i.ytimg.com/vi/LdmBDUDNr9Q/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAsoFigIMCAAQARhyIEUoOjAP&rs=AOn4CLDiqJ4dOf5DM1h9i1c92wrBf9OBRQ", "url": "https://www.youtube.com/watch?v=LdmBDUDNr9Q"}, {"id": "304bXhQPigQ", "title": "We Played Repo And This Happened", "views": "18", "age": "1 yr ago", "duration": "4:06", "thumb": "https://i.ytimg.com/vi/304bXhQPigQ/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARg7IGUoXjAP&rs=AOn4CLCo-uGEwYuKNLn_Gbourbr_tZTTCg", "url": "https://www.youtube.com/watch?v=304bXhQPigQ"}, {"id": "s1ZMxRdDF5M", "title": "Gubby VS Goon", "views": "34", "age": "1 yr ago", "duration": "0:37", "thumb": "https://i.ytimg.com/vi/s1ZMxRdDF5M/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAqAFigIMCAAQARh_IFMoGjAP&rs=AOn4CLBxYE7KyokHuT3sCKp2Y5lSQM4q7w", "url": "https://www.youtube.com/watch?v=s1ZMxRdDF5M"}, {"id": "-GvPhzsNcYY", "title": "SemiBotPlays If He Was A Forsaken Killer", "views": "15", "age": "1 yr ago", "duration": "0:07", "thumb": "https://i.ytimg.com/vi/-GvPhzsNcYY/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAqAFigIMCAAQARhyIEMoODAP&rs=AOn4CLCkpG4crm9R0lKR0UE2AFMq-Nz_5w", "url": "https://www.youtube.com/watch?v=-GvPhzsNcYY"}, {"id": "awgmKFb0y0A", "title": "It's Raining Tacos", "views": "18", "age": "1 yr ago", "duration": "2:01", "thumb": "https://i.ytimg.com/vi/awgmKFb0y0A/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARghIGUoIzAP&rs=AOn4CLDTHBgSYJ6KxCKwE2X4d5HFiwUdlg", "url": "https://www.youtube.com/watch?v=awgmKFb0y0A"}, {"id": "XfE79Baq2fM", "title": "Me And Rightrill Play Ressdince Masscre sidk how to spell it", "views": "3", "age": "1 yr ago", "duration": "2:13", "thumb": "https://i.ytimg.com/vi/XfE79Baq2fM/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARh_IEkoLTAP&rs=AOn4CLAkQTSTb_6CRYkXIPuB2QeQbpFm0g", "url": "https://www.youtube.com/watch?v=XfE79Baq2fM"}, {"id": "yoqNl7BWZNM", "title": "Me And Rightrillsad123 playing games", "views": "10", "age": "1 yr ago", "duration": "36:05", "thumb": "https://i.ytimg.com/vi/yoqNl7BWZNM/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhyIFsoQTAP&rs=AOn4CLCmggK4RJQEkIVRBpSqvs5FkEjiaA", "url": "https://www.youtube.com/watch?v=yoqNl7BWZNM"}, {"id": "G7h5YjxOzyM", "title": "Burger Shack With Rightrillsad123", "views": "12", "age": "1 yr ago", "duration": "34:55", "thumb": "https://i.ytimg.com/vi/G7h5YjxOzyM/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhyIGUoMDAP&rs=AOn4CLCGzjeIMRcOtvcN8X5m7WRfgW_-4Q", "url": "https://www.youtube.com/watch?v=G7h5YjxOzyM"}, {"id": "1bxrwPAX44c", "title": "Content Warning GamePlay", "views": "8", "age": "1 yr ago", "duration": "12:58", "thumb": "https://i.ytimg.com/vi/1bxrwPAX44c/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAqAFigIMCAAQARhZIGUoLjAP&rs=AOn4CLBWDa_9IyCBpjmEDIlA_UhcL5bq3A", "url": "https://www.youtube.com/watch?v=1bxrwPAX44c"}, {"id": "1T7scxjvIys", "title": "Who is my...", "views": "14", "age": "1 yr ago", "duration": "0:38", "thumb": "https://i.ytimg.com/vi/1T7scxjvIys/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAqAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLDcL-k4rED__Hb5DzC00t0XL0k1Gg", "url": "https://www.youtube.com/watch?v=1T7scxjvIys"}, {"id": "l3A3-fdQPmE", "title": "Channel Trailer", "views": "83", "age": "1 yr ago", "duration": "12:29", "thumb": "https://i.ytimg.com/vi/l3A3-fdQPmE/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARh_ICEoejAP&rs=AOn4CLB0neBYHiDfkl6wSvcH3zazPDNTqw", "url": "https://www.youtube.com/watch?v=l3A3-fdQPmE"}, {"id": "AMsEeQgYtkA", "title": "Pov Aura Farming", "views": "12", "age": "1 yr ago", "duration": "0:20", "thumb": "https://i.ytimg.com/vi/AMsEeQgYtkA/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAqAFigIMCAAQARhUIF4oZTAP&rs=AOn4CLCUGunGKjoHKWnD2sxZ16vxTjzOfw", "url": "https://www.youtube.com/watch?v=AMsEeQgYtkA"}, {"id": "7_tIzlvY_yk", "title": "Oh My Fellas", "views": "7", "age": "1 yr ago", "duration": "0:13", "thumb": "https://i.ytimg.com/vi/7_tIzlvY_yk/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAqAFigIMCAAQARhZIGEoZTAP&rs=AOn4CLBLUgaYCBHGIDlOy-fsDydQWTYX6g", "url": "https://www.youtube.com/watch?v=7_tIzlvY_yk"}, {"id": "vFu2pNFXWHw", "title": "10 Dollar Dollar", "views": "8", "age": "1 yr ago", "duration": "0:07", "thumb": "https://i.ytimg.com/vi/vFu2pNFXWHw/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAqAFigIMCAAQARhZIGEoZTAP&rs=AOn4CLC0S_ZzzuZqeVBttUxSjHNnZ2TPqQ", "url": "https://www.youtube.com/watch?v=vFu2pNFXWHw"}, {"id": "2PnO1WVJyYE", "title": "Wow Even More", "views": "5", "age": "1 yr ago", "duration": "4:01", "thumb": "https://i.ytimg.com/vi/2PnO1WVJyYE/hqdefault.jpg?sqp=-oaymwE2COADEI4CSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgBogOAAqQDigIMCAAQARhlIGUoZTAP&rs=AOn4CLCTWZN4PtCuQz6So9u3_ebBKqhMzg", "url": "https://www.youtube.com/watch?v=2PnO1WVJyYE"}, {"id": "KQHzl6XGkKc", "title": "Even More Content Warning GamePlay", "views": "0", "age": "1 yr ago", "duration": "5:55", "thumb": "https://i.ytimg.com/vi/KQHzl6XGkKc/hqdefault.jpg?sqp=-oaymwE2COADEI4CSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgBogOAAqQDigIMCAAQARgqIFQocjAP&rs=AOn4CLB643bXYc0UkMnccQAuX__NRg-zRg", "url": "https://www.youtube.com/watch?v=KQHzl6XGkKc"}, {"id": "wOMXnGCv5QU", "title": "More Content Warning GamePlay", "views": "1", "age": "1 yr ago", "duration": "4:01", "thumb": "https://i.ytimg.com/vi/wOMXnGCv5QU/hqdefault.jpg?sqp=-oaymwE2COADEI4CSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgBogOAAqQDigIMCAAQARhlIGUoZTAP&rs=AOn4CLDKkC1SEwleaIuUF4Jh9MY94tVWqQ", "url": "https://www.youtube.com/watch?v=wOMXnGCv5QU"}, {"id": "gjp94ISmSU4", "title": "Full Content Warning Game with Caleb", "views": "3", "age": "1 yr ago", "duration": "24:09", "thumb": "https://i.ytimg.com/vi/gjp94ISmSU4/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhXIEkoZTAPovOX_wMOCLbeksUGGODqBCDgqAE=&rs=AOn4CLCVcZPR4VM5ji4e1S3BBbdEcyEldA&usqp=CBU", "url": "https://www.youtube.com/watch?v=gjp94ISmSU4"}, {"id": "hBdAcoFCnxc", "title": "Me And Caleb-Mason16 Playing Content Warning (Trailer V2)", "views": "9", "age": "1 yr ago", "duration": "18:03", "thumb": "https://i.ytimg.com/vi/hBdAcoFCnxc/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARh_IDsoHjAP&rs=AOn4CLCIrtqiYm9f1y3eK3CuBt5QIMaGMQ", "url": "https://www.youtube.com/watch?v=hBdAcoFCnxc"}, {"id": "1a-JP-oAlxM", "title": "Me and @CALEBKALIA  Play Peak And Seeing the New Biome called Mesa", "views": "4", "age": "1 yr ago", "duration": "43:05", "thumb": "https://i.ytimg.com/vi/1a-JP-oAlxM/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhNIGUoWDAP&rs=AOn4CLC6twjGmeiI3zRraHwoLupsHAVMOw", "url": "https://www.youtube.com/watch?v=1a-JP-oAlxM"}, {"id": "LwutwiCsMuI", "title": "Me Trying  to get to sky squid game", "views": "2", "age": "1 yr ago", "duration": "16:00", "thumb": "https://i.ytimg.com/vi/LwutwiCsMuI/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgnIEwofzAP&rs=AOn4CLDR0dSML6P0l84rNFmy1wyhx9p1PA", "url": "https://www.youtube.com/watch?v=LwutwiCsMuI"}, {"id": "IyQfyu3T0TY", "title": "Me Reacting To The GoldiLocks and the three Bears Analog Hororor", "views": "264", "age": "1 yr ago", "duration": "30:53", "thumb": "https://i.ytimg.com/vi/IyQfyu3T0TY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiqj8zEBhjg6gQg4KgB&rs=AOn4CLAGB5PK4W1zSuZHrBDwOc8sA92nzA&usqp=CBU", "url": "https://www.youtube.com/watch?v=IyQfyu3T0TY"}], "shorts": [{"id": "l7cIhtJ5UbU", "title": "Edit #roblox", "views": "1.2k views", "thumb": "https://i.ytimg.com/vi/l7cIhtJ5UbU/frame0.jpg", "url": "https://www.youtube.com/shorts/l7cIhtJ5UbU"}, {"id": "wEgQse2HYAo", "title": "IM BACK-Arthur Morgan Edit", "views": "553 views", "thumb": "https://i.ytimg.com/vi/wEgQse2HYAo/frame0.jpg", "url": "https://www.youtube.com/shorts/wEgQse2HYAo"}, {"id": "y6NCqT01vXI", "title": "Me Vs My Friend's Avater", "views": "963 views", "thumb": "https://i.ytimg.com/vi/y6NCqT01vXI/frame0.jpg", "url": "https://www.youtube.com/shorts/y6NCqT01vXI"}, {"id": "JxyVJr784ZE", "title": "\"YEAHHH\" | Luffy Edit", "views": "285 views", "thumb": "https://i.ytimg.com/vi/JxyVJr784ZE/frame0.jpg", "url": "https://www.youtube.com/shorts/JxyVJr784ZE"}, {"id": "tz22GYfUigw", "title": "Me and My Friend Roblox Avater", "views": "127 views", "thumb": "https://i.ytimg.com/vi/tz22GYfUigw/frame0.jpg", "url": "https://www.youtube.com/shorts/tz22GYfUigw"}, {"id": "ntsnsKBcpxs", "title": "\"YEAHHHHHH\" | Nightwing Edit", "views": "920 views", "thumb": "https://i.ytimg.com/vi/ntsnsKBcpxs/frame0.jpg", "url": "https://www.youtube.com/shorts/ntsnsKBcpxs"}, {"id": "gNSEeTUr38M", "title": "Choose Your Door and Survive 48 Hours #horrorgame #choice", "views": "39 views", "thumb": "https://i.ytimg.com/vi/gNSEeTUr38M/frame0.jpg", "url": "https://www.youtube.com/shorts/gNSEeTUr38M"}, {"id": "rYo8MVpIy6k", "title": "The Strongest  Again", "views": "1.3k views", "thumb": "https://i.ytimg.com/vi/rYo8MVpIy6k/frame0.jpg", "url": "https://www.youtube.com/shorts/rYo8MVpIy6k"}, {"id": "g5zwbZitrng", "title": "The Strongest", "views": "987 views", "thumb": "https://i.ytimg.com/vi/g5zwbZitrng/frame0.jpg", "url": "https://www.youtube.com/shorts/g5zwbZitrng"}, {"id": "wS2s4jhNeqo", "title": "\"F*CK OFF\" | Noob Edit", "views": "39 views", "thumb": "https://i.ytimg.com/vi/wS2s4jhNeqo/frame0.jpg", "url": "https://www.youtube.com/shorts/wS2s4jhNeqo"}, {"id": "bbshPfgBGF4", "title": "Goonkuna and Goonjo Cast Their Domains", "views": "889 views", "thumb": "https://i.ytimg.com/vi/bbshPfgBGF4/frame0.jpg", "url": "https://www.youtube.com/shorts/bbshPfgBGF4"}, {"id": "XJYLbLL31UY", "title": "Me and Bro | Gojo Edit", "views": "933 views", "thumb": "https://i.ytimg.com/vi/XJYLbLL31UY/frame0.jpg", "url": "https://www.youtube.com/shorts/XJYLbLL31UY"}, {"id": "xA31UiEtdG0", "title": "Goonkuna Vs Goonjo", "views": "742 views", "thumb": "https://i.ytimg.com/vi/xA31UiEtdG0/frame0.jpg", "url": "https://www.youtube.com/shorts/xA31UiEtdG0"}, {"id": "PI3aJT2gwRY", "title": "When Idiots Voice Act part 2", "views": "1.1k views", "thumb": "https://i.ytimg.com/vi/PI3aJT2gwRY/frame0.jpg", "url": "https://www.youtube.com/shorts/PI3aJT2gwRY"}, {"id": "Il8hjSI6SaA", "title": "Worst Anime Voice Acting Ever #anime #jjk", "views": "627 views", "thumb": "https://i.ytimg.com/vi/Il8hjSI6SaA/frame0.jpg", "url": "https://www.youtube.com/shorts/Il8hjSI6SaA"}, {"id": "LjzHipq_VKM", "title": "NOOB | Modulo Yuji Edit", "views": "1k views", "thumb": "https://i.ytimg.com/vi/LjzHipq_VKM/frame0.jpg", "url": "https://www.youtube.com/shorts/LjzHipq_VKM"}, {"id": "4jcoLai6KxQ", "title": "Your Next Fighter is", "views": "1.3k views", "thumb": "https://i.ytimg.com/vi/4jcoLai6KxQ/frame0.jpg", "url": "https://www.youtube.com/shorts/4jcoLai6KxQ"}, {"id": "h4iNnXqKMVw", "title": "My Friend sent me this", "views": "1.2k views", "thumb": "https://i.ytimg.com/vi/h4iNnXqKMVw/frame0.jpg", "url": "https://www.youtube.com/shorts/h4iNnXqKMVw"}, {"id": "TVJp1Qg_2vA", "title": "My Friend sent me This | Gojo Edit", "views": "982 views", "thumb": "https://i.ytimg.com/vi/TVJp1Qg_2vA/frame0.jpg", "url": "https://www.youtube.com/shorts/TVJp1Qg_2vA"}, {"id": "d3FTKgedJgM", "title": "Noob Fights-Noob Edit", "views": "223 views", "thumb": "https://i.ytimg.com/vi/d3FTKgedJgM/frame0.jpg", "url": "https://www.youtube.com/shorts/d3FTKgedJgM"}, {"id": "ARI4miRyL68", "title": "When My Friend Finally Meet Furries", "views": "177 views", "thumb": "https://i.ytimg.com/vi/ARI4miRyL68/frame0.jpg", "url": "https://www.youtube.com/shorts/ARI4miRyL68"}, {"id": "SPVtPq15zVs", "title": "Neo Vs Noob and Jim 2", "views": "955 views", "thumb": "https://i.ytimg.com/vi/SPVtPq15zVs/frame0.jpg", "url": "https://www.youtube.com/shorts/SPVtPq15zVs"}, {"id": "6FxoyTR2VJM", "title": "Noob and Jim vs Neo", "views": "855 views", "thumb": "https://i.ytimg.com/vi/6FxoyTR2VJM/frame0.jpg", "url": "https://www.youtube.com/shorts/6FxoyTR2VJM"}, {"id": "joCiNZEbImc", "title": "Excuse me sir", "views": "1.1k views", "thumb": "https://i.ytimg.com/vi/joCiNZEbImc/frame0.jpg", "url": "https://www.youtube.com/shorts/joCiNZEbImc"}, {"id": "GBgKQX1ifDU", "title": "Noob Vs Jim", "views": "1.1k views", "thumb": "https://i.ytimg.com/vi/GBgKQX1ifDU/frame0.jpg", "url": "https://www.youtube.com/shorts/GBgKQX1ifDU"}, {"id": "EgJYos_kWtw", "title": "Noob Gets Killed", "views": "300 views", "thumb": "https://i.ytimg.com/vi/EgJYos_kWtw/frame0.jpg", "url": "https://www.youtube.com/shorts/EgJYos_kWtw"}, {"id": "-XlMStqcU-s", "title": "Jim Vs", "views": "1.3k views", "thumb": "https://i.ytimg.com/vi/-XlMStqcU-s/frame0.jpg", "url": "https://www.youtube.com/shorts/-XlMStqcU-s"}, {"id": "AspIUFqH-Ss", "title": "Noob Vs Noob", "views": "1k views", "thumb": "https://i.ytimg.com/vi/AspIUFqH-Ss/frame0.jpg", "url": "https://www.youtube.com/shorts/AspIUFqH-Ss"}, {"id": "CYX1mmclqGw", "title": "Jim Dances", "views": "1.4k views", "thumb": "https://i.ytimg.com/vi/CYX1mmclqGw/frame0.jpg", "url": "https://www.youtube.com/shorts/CYX1mmclqGw"}, {"id": "js49G8Z5B0c", "title": "Jim Clones Cloned Themselves", "views": "1.2k views", "thumb": "https://i.ytimg.com/vi/js49G8Z5B0c/frame0.jpg", "url": "https://www.youtube.com/shorts/js49G8Z5B0c"}, {"id": "o2XzDAjr9ZQ", "title": "Among Us vs Jim", "views": "94 views", "thumb": "https://i.ytimg.com/vi/o2XzDAjr9ZQ/frame0.jpg", "url": "https://www.youtube.com/shorts/o2XzDAjr9ZQ"}, {"id": "Esd6bqmh-vk", "title": "Meme", "views": "148 views", "thumb": "https://i.ytimg.com/vi/Esd6bqmh-vk/frame0.jpg", "url": "https://www.youtube.com/shorts/Esd6bqmh-vk"}, {"id": "jGrLHtsiP3s", "title": "POV: When the smell hits you 😭 #roblox #robloxanimation #funny", "views": "694 views", "thumb": "https://i.ytimg.com/vi/jGrLHtsiP3s/frame0.jpg", "url": "https://www.youtube.com/shorts/jGrLHtsiP3s"}, {"id": "3XtSnbdhkkU", "title": "Noob Meets Up Full Version", "views": "614 views", "thumb": "https://i.ytimg.com/vi/3XtSnbdhkkU/frame0.jpg", "url": "https://www.youtube.com/shorts/3XtSnbdhkkU"}, {"id": "Wlh8FfS4Gdw", "title": "Noobs Meet Part 3", "views": "1.1k views", "thumb": "https://i.ytimg.com/vi/Wlh8FfS4Gdw/frame0.jpg", "url": "https://www.youtube.com/shorts/Wlh8FfS4Gdw"}, {"id": "H1KIKRdXeOQ", "title": "Noobs Meet Part 2", "views": "219 views", "thumb": "https://i.ytimg.com/vi/H1KIKRdXeOQ/frame0.jpg", "url": "https://www.youtube.com/shorts/H1KIKRdXeOQ"}, {"id": "hq8UWi8qh_Q", "title": "Noobs Meet Part 1", "views": "967 views", "thumb": "https://i.ytimg.com/vi/hq8UWi8qh_Q/frame0.jpg", "url": "https://www.youtube.com/shorts/hq8UWi8qh_Q"}, {"id": "z_VlyyHM29A", "title": "Noob Trys To Fights Jim", "views": "1.2k views", "thumb": "https://i.ytimg.com/vi/z_VlyyHM29A/frame0.jpg", "url": "https://www.youtube.com/shorts/z_VlyyHM29A"}, {"id": "xzovEWjX_Pk", "title": "The Noob War", "views": "1.4k views", "thumb": "https://i.ytimg.com/vi/xzovEWjX_Pk/frame0.jpg", "url": "https://www.youtube.com/shorts/xzovEWjX_Pk"}, {"id": "Bj7GjtFWCws", "title": "Noob Fights", "views": "223 views", "thumb": "https://i.ytimg.com/vi/Bj7GjtFWCws/frame0.jpg", "url": "https://www.youtube.com/shorts/Bj7GjtFWCws"}, {"id": "DDeN3FmooqI", "title": "This Rounds Killer is", "views": "1.1k views", "thumb": "https://i.ytimg.com/vi/DDeN3FmooqI/frame0.jpg", "url": "https://www.youtube.com/shorts/DDeN3FmooqI"}, {"id": "7wOtzqeXgXA", "title": "Emporer Noob", "views": "1.2k views", "thumb": "https://i.ytimg.com/vi/7wOtzqeXgXA/frame0.jpg", "url": "https://www.youtube.com/shorts/7wOtzqeXgXA"}, {"id": "K9kIYoTAPj8", "title": "Pov Jim Cloned himself again", "views": "1.3k views", "thumb": "https://i.ytimg.com/vi/K9kIYoTAPj8/frame0.jpg", "url": "https://www.youtube.com/shorts/K9kIYoTAPj8"}, {"id": "yR7DlQyIiMY", "title": "Emporer Noob", "views": "1k views", "thumb": "https://i.ytimg.com/vi/yR7DlQyIiMY/frame0.jpg", "url": "https://www.youtube.com/shorts/yR7DlQyIiMY"}, {"id": "2g9LUh9T7Ts", "title": "Backrooms: What Happens When You Fall Through", "views": "1.4k views", "thumb": "https://i.ytimg.com/vi/2g9LUh9T7Ts/frame0.jpg", "url": "https://www.youtube.com/shorts/2g9LUh9T7Ts"}, {"id": "IYHxCZT94uc", "title": "Fake AI", "views": "409 views", "thumb": "https://i.ytimg.com/vi/IYHxCZT94uc/frame0.jpg", "url": "https://www.youtube.com/shorts/IYHxCZT94uc"}, {"id": "f6V7lrzuH9E", "title": "the Ai Was So Helpful", "views": "553 views", "thumb": "https://i.ytimg.com/vi/f6V7lrzuH9E/frame0.jpg", "url": "https://www.youtube.com/shorts/f6V7lrzuH9E"}, {"id": "vmJQf0MAuYY", "title": "This AI Unleashed TOTAL Chaos On My Game", "views": "56 views", "thumb": "https://i.ytimg.com/vi/vmJQf0MAuYY/frame0.jpg", "url": "https://www.youtube.com/shorts/vmJQf0MAuYY"}], "streams": [{"id": "rvNjKdWoU7M", "title": "my friend plays roblox and i join him", "views": "1", "age": "Streamed 3 mo ago", "duration": "2:17", "thumb": "https://i.ytimg.com/vi/rvNjKdWoU7M/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTICAofzAP&rs=AOn4CLCMqvHfEbcc4WnyZegTMxGTc7Zv1w", "url": "https://www.youtube.com/watch?v=rvNjKdWoU7M"}, {"id": "RSwiO3zke6k", "title": "my friend plays roblox and i join him", "views": "2", "age": "Streamed 4 mo ago", "duration": "37:47", "thumb": "https://i.ytimg.com/vi/RSwiO3zke6k/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLARJhLQ4tc9dS6-YofULwTPuzY8AQ", "url": "https://www.youtube.com/watch?v=RSwiO3zke6k"}, {"id": "p6jBXAxGHZM", "title": "my friend plays gta 5 Again", "views": "2", "age": "Streamed 4 mo ago", "duration": "1:21:26", "thumb": "https://i.ytimg.com/vi/p6jBXAxGHZM/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGEoUjAP&rs=AOn4CLAmToCv5hPAEhCfRMMICyiJxuTdfA", "url": "https://www.youtube.com/watch?v=p6jBXAxGHZM"}, {"id": "KSkE04fkd1E", "title": "my friend plays gta 5", "views": "5", "age": "Streamed 4 mo ago", "duration": "57:12", "thumb": "https://i.ytimg.com/vi/KSkE04fkd1E/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhOIFEoZTAP&rs=AOn4CLAHBvoBbHyGKUNtcwxTejMAS9aSgg", "url": "https://www.youtube.com/watch?v=KSkE04fkd1E"}, {"id": "5WqLrspwH60", "title": "my friend gooning in roblox", "views": "8", "age": "Streamed 4 mo ago", "duration": "4:50", "thumb": "https://i.ytimg.com/vi/5WqLrspwH60/hqdefault.jpg?sqp=-oaymwEcCOADEI4CSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCig1hubS6ni7wbt9XQD8yagvAJCw", "url": "https://www.youtube.com/watch?v=5WqLrspwH60"}, {"id": "ZWpR0Vnl5jM", "title": "When 2 idiots voice act together", "views": "6", "age": "Streamed 4 mo ago", "duration": "6:05", "thumb": "https://i.ytimg.com/vi/ZWpR0Vnl5jM/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhZIGQoZTAP&rs=AOn4CLAOrlEEXvejPicdgq_b9i_OG0lqiA", "url": "https://www.youtube.com/watch?v=ZWpR0Vnl5jM"}, {"id": "NoXVPAlPjoE", "title": "When 2 idiots voice act together", "views": "3", "age": "Streamed 4 mo ago", "duration": "0:21", "thumb": "https://i.ytimg.com/vi/NoXVPAlPjoE/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTICAofzAP&rs=AOn4CLAufhm4IQWr1v46S735jw9pa2uHJg", "url": "https://www.youtube.com/watch?v=NoXVPAlPjoE"}, {"id": "sZ0lr4jweAc", "title": "I watch pick a partner", "views": "6", "age": "Streamed 5 mo ago", "duration": "37:40", "thumb": "https://i.ytimg.com/vi/sZ0lr4jweAc/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhyIEUoMDAP&rs=AOn4CLAhJzMVBQ_omRBnjkfE2_npVTztjA", "url": "https://www.youtube.com/watch?v=sZ0lr4jweAc"}, {"id": "0nZbyedv_5s", "title": "i WATCH DOORS", "views": "8", "age": "Streamed 5 mo ago", "duration": "1:09:53", "thumb": "https://i.ytimg.com/vi/0nZbyedv_5s/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhkIGQoZDAP&rs=AOn4CLBQju-nMakbkiXRERZygRB-xoYrlA", "url": "https://www.youtube.com/watch?v=0nZbyedv_5s"}, {"id": "OJEKKTiaFHU", "title": "i play Minecraft", "views": "1", "age": "Streamed 5 mo ago", "duration": "0:48", "thumb": "https://i.ytimg.com/vi/OJEKKTiaFHU/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgTICAofzAP&rs=AOn4CLAgeOOF-oUwSuhzTslzzFie16KbRA", "url": "https://www.youtube.com/watch?v=OJEKKTiaFHU"}, {"id": "QoHmFbBwpX4", "title": "i play Roblox", "views": "2", "age": "Streamed 5 mo ago", "duration": "1:01:15", "thumb": "https://i.ytimg.com/vi/QoHmFbBwpX4/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARh_ICYoEzAP&rs=AOn4CLAyP_Ek9we62N1gGrvRRtXXqeiLxQ", "url": "https://www.youtube.com/watch?v=QoHmFbBwpX4"}, {"id": "F2EVNiECaO4", "title": "i play Roblox", "views": "6", "age": "Streamed 5 mo ago", "duration": "49:59", "thumb": "https://i.ytimg.com/vi/F2EVNiECaO4/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhfIFkoZTAP&rs=AOn4CLAx3jfPNSxltQb_HGFpMQcrzrKKJQ", "url": "https://www.youtube.com/watch?v=F2EVNiECaO4"}, {"id": "esUG0zIUCrQ", "title": "i play Repo", "views": "0", "age": "Streamed 5 mo ago", "duration": "2:58", "thumb": "https://i.ytimg.com/vi/esUG0zIUCrQ/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhMIFooZTAP&rs=AOn4CLDQnHETNKx3alXEmMz3XrrMubaGFQ", "url": "https://www.youtube.com/watch?v=esUG0zIUCrQ"}, {"id": "VOPfb3DgIwk", "title": "i played roblox and i regret everything", "views": "9", "age": "Streamed 5 mo ago", "duration": "32:15", "thumb": "https://i.ytimg.com/vi/VOPfb3DgIwk/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAyAdrT5SaIIF0Wh9xAKBqm7D8iNQ", "url": "https://www.youtube.com/watch?v=VOPfb3DgIwk"}, {"id": "KlcVPEGnEJg", "title": "i play HORROR MODS", "views": "4", "age": "Streamed 5 mo ago", "duration": "3:42", "thumb": "https://i.ytimg.com/vi/KlcVPEGnEJg/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLBfajdx2Ty4B247pIlj_WI1schePg", "url": "https://www.youtube.com/watch?v=KlcVPEGnEJg"}, {"id": "DcSE50sX_NI", "title": "i play HORROR MODS", "views": "5", "age": "Streamed 5 mo ago", "duration": "1:09:10", "thumb": "https://i.ytimg.com/vi/DcSE50sX_NI/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhMIGUoLjAP&rs=AOn4CLCo0a63SCxcV8DVDqq6qVEfxmqt7w", "url": "https://www.youtube.com/watch?v=DcSE50sX_NI"}, {"id": "7c3-e3cHYEc", "title": "I play horror mod", "views": "4", "age": "Streamed 6 mo ago", "duration": "33:46", "thumb": "https://i.ytimg.com/vi/7c3-e3cHYEc/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhyIF8oNDAP&rs=AOn4CLA2mdT4eiva9aEBrJWb5kE1xIjpwA", "url": "https://www.youtube.com/watch?v=7c3-e3cHYEc"}, {"id": "RaW8dQ2K-YE", "title": "I play horror mod", "views": "2", "age": "Streamed 6 mo ago", "duration": "18:51", "thumb": "https://i.ytimg.com/vi/RaW8dQ2K-YE/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhyIE0oLTAP&rs=AOn4CLBEvyEfjZ23RWhldZkFyvaBz6tTtQ", "url": "https://www.youtube.com/watch?v=RaW8dQ2K-YE"}, {"id": "RFIef39fk2Y", "title": "I play Roblox", "views": "12", "age": "Streamed 6 mo ago", "duration": "1:18:13", "thumb": "https://i.ytimg.com/vi/RFIef39fk2Y/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhlIGUoZTAP&rs=AOn4CLCh0QuYcHYHS-An_C1snpmSe6FPCA", "url": "https://www.youtube.com/watch?v=RFIef39fk2Y"}, {"id": "wFzlLTW655A", "title": "I play horror mod", "views": "14", "age": "Streamed 6 mo ago", "duration": "54:50", "thumb": "https://i.ytimg.com/vi/wFzlLTW655A/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgWIHIoFzAP&rs=AOn4CLDgeIb5rFxZ42SgA5D8aAEa6gwkTQ", "url": "https://www.youtube.com/watch?v=wFzlLTW655A"}, {"id": "OScuyOUgkuU", "title": "I Play REPO", "views": "1", "age": "Streamed 6 mo ago", "duration": "12:01", "thumb": "https://i.ytimg.com/vi/OScuyOUgkuU/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgwIFEofzAP&rs=AOn4CLC5Z3d6sBvoPqRtQzlO8uBoGyqvbw", "url": "https://www.youtube.com/watch?v=OScuyOUgkuU"}, {"id": "TwSMTgSDfo4", "title": "I Play Roblox", "views": "8", "age": "Streamed 6 mo ago", "duration": "31:01", "thumb": "https://i.ytimg.com/vi/TwSMTgSDfo4/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhhIGEoYTAP&rs=AOn4CLDN2igbJPhOfswNWd9KuqO9yQ4prQ", "url": "https://www.youtube.com/watch?v=TwSMTgSDfo4"}, {"id": "tkZwbtPvQt8", "title": "I PLAY WONDERLAND.JAR", "views": "21", "age": "Streamed 6 mo ago", "duration": "1:08:42", "thumb": "https://i.ytimg.com/vi/tkZwbtPvQt8/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhjIGMoYzAP&rs=AOn4CLB5SIs3U8A_swGftwtEcMZNWXd_3Q", "url": "https://www.youtube.com/watch?v=tkZwbtPvQt8"}, {"id": "EtlLqHCCurA", "title": "i play roblox", "views": "7", "age": "Streamed 6 mo ago", "duration": "1:08:15", "thumb": "https://i.ytimg.com/vi/EtlLqHCCurA/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhMIFYoZTAP&rs=AOn4CLD4GIV93StQbT2TXXYmHZUITVwU7g", "url": "https://www.youtube.com/watch?v=EtlLqHCCurA"}, {"id": "MgwijxVKYyk", "title": "i play roblox", "views": "52", "age": "Streamed 6 mo ago", "duration": "34:02", "thumb": "https://i.ytimg.com/vi/MgwijxVKYyk/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBDvYXhwtzN-icKsuyyiE9JT69TDg", "url": "https://www.youtube.com/watch?v=MgwijxVKYyk"}, {"id": "Xi0RA-WUSTU", "title": "i play roblox", "views": "4", "age": "Streamed 6 mo ago", "duration": "8:17", "thumb": "https://i.ytimg.com/vi/Xi0RA-WUSTU/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARg7IEYofzAP&rs=AOn4CLDE4sGMxEJ-AVOp_tCw3TYqt156ZA", "url": "https://www.youtube.com/watch?v=Xi0RA-WUSTU"}, {"id": "i-QHnymfPps", "title": "i play Repo", "views": "10", "age": "Streamed 6 mo ago", "duration": "27:36", "thumb": "https://i.ytimg.com/vi/i-QHnymfPps/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhyIEYoQzAP&rs=AOn4CLA-SfzK75X3AH1T4_aepLQTVeXrcw", "url": "https://www.youtube.com/watch?v=i-QHnymfPps"}, {"id": "JgvaW85ZRqY", "title": "My Friend Trolls As An AI part 2", "views": "33", "age": "Streamed 6 mo ago", "duration": "2:04:09", "thumb": "https://i.ytimg.com/vi/JgvaW85ZRqY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBU9sb7l_Jj5senmkmzsJ5zn5zqhA", "url": "https://www.youtube.com/watch?v=JgvaW85ZRqY"}, {"id": "t-P2mhKQvJc", "title": "Friend Acting as an AI Almost Ruined Everything", "views": "SemiBot", "age": "and DeadlyWish", "duration": "50:10", "thumb": "https://i.ytimg.com/vi/t-P2mhKQvJc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDOQ1iDsQhki14_5eELAB_GwpGwfg", "url": "https://www.youtube.com/watch?v=t-P2mhKQvJc"}], "playlists": [{"id": "PLebXHvCX-E6Y", "title": "Voice Acting", "count": "1 video", "thumb": "https://i.ytimg.com/vi/Il8hjSI6SaA/hqdefault.jpg?sqp=-oaymwExCOADEI4CSFryq4qpAyMIARUAAIhCGAHwAQH4AbYIgAK4CIoCDAgAEAEYfyA0KC4wDw==&rs=AOn4CLCFsuY970iA_YhdnYXe4bVOidhUXA", "url": "https://www.youtube.com/playlist?list=PLebXHvCX-E6Y"}, {"id": "PLO0miUqNt1R1ixrFbGq-khoFqFpXMLm4A", "title": "Tsb Shorts", "count": "1 video", "thumb": "https://i.ytimg.com/vi/Yqb6KmnRMmw/hqdefault.jpg?sqp=-oaymwExCOADEI4CSFryq4qpAyMIARUAAIhCGAHwAQH4AbYIgAKAD4oCDAgAEAEYTyBXKGUwDw==&rs=AOn4CLCCse7Zsrp8THW80lzAolCwtCTtKA", "url": "https://www.youtube.com/playlist?list=PLO0miUqNt1R1ixrFbGq-khoFqFpXMLm4A"}, {"id": "PLO0miUqNt1R2c4T5ivsIFSkHUKyuYt7Ox", "title": "Me Reacting To Stuff", "count": "1 video", "thumb": "https://i.ytimg.com/vi/IyQfyu3T0TY/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDjxNV-yOdL2B1mC4UiWsSZekurfg", "url": "https://www.youtube.com/playlist?list=PLO0miUqNt1R2c4T5ivsIFSkHUKyuYt7Ox"}, {"id": "PLO0miUqNt1R08YoUQjgEhHgnSdztbbwyd", "title": "Other Games Content", "count": "3 videos", "thumb": "https://i.ytimg.com/vi/GKPpzeg0ar8/hqdefault.jpg?sqp=-oaymwEXCOADEI4CSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCII7aynwu0-Y6RrMx331brAtu47g", "url": "https://www.youtube.com/playlist?list=PLO0miUqNt1R08YoUQjgEhHgnSdztbbwyd"}, {"id": "PLO0miUqNt1R1eQeNGXbc159AKleWjziVR", "title": "Roblox Content (Excluding Forsaken)", "count": "6 videos", "thumb": "https://i.ytimg.com/vi/d3FTKgedJgM/hqdefault.jpg?sqp=-oaymwExCOADEI4CSFryq4qpAyMIARUAAIhCGAHwAQH4AbYIgAK4CIoCDAgAEAEYQiBGKH8wDw==&rs=AOn4CLAA0AcbeN5a3pRk-IiOuWnyRiS7vQ", "url": "https://www.youtube.com/playlist?list=PLO0miUqNt1R1eQeNGXbc159AKleWjziVR"}, {"id": "PLO0miUqNt1R32AfDU6gZdZrLuxeabV0-X", "title": "Forsaken Content", "count": "16 videos", "thumb": "https://i.ytimg.com/pl_c/PLO0miUqNt1R32AfDU6gZdZrLuxeabV0-X/studio_square_thumbnail.jpg?sqp=COm60NgG-oaymwEICNYGEOADSFqi85f_AwYIprrrwgY=&rs=AOn4CLAcYZWKfavzqUxQ0x6kxnvJzF5iWw", "url": "https://www.youtube.com/playlist?list=PLO0miUqNt1R32AfDU6gZdZrLuxeabV0-X"}], "fetchedAt": "2026-12-05T15:45:02+00:00"};
+window.SEMIBOT_DATA = SNAPSHOT;
+/* SemiBot site: live channel data from /api/channel (real-time, refreshed by server.py) */
+(function () {
+  // relative on purpose: works from any host or sub-folder, not just the local server root
+  const API = new URL("api/channel", location.href).href;
+  const REFRESH_MS = 45000;          // poll for fresh data every 45s
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  const state = { data: null, filter: "all" };
+
+  /* ---------- helpers ---------- */
+  const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // a near-black thumbnail looks like a broken image on a dark page: mark it
+  function probeDark(img) {
+    if (!img || img.dataset.probed) return;
+    img.dataset.probed = "1";
+    try {
+      const c = document.createElement("canvas");
+      c.width = c.height = 24;
+      const x = c.getContext("2d");
+      x.drawImage(img, 0, 0, 24, 24);
+      const d = x.getImageData(0, 0, 24, 24).data;
+      let sum = 0, n = 0;
+      for (let i = 0; i < d.length; i += 4) { sum += d[i] + d[i + 1] + d[i + 2]; n += 3; }
+      if (sum / n < 26) {
+        const holder = img.closest(".short") || img.closest(".thumb");
+        if (holder) holder.classList.add(holder.classList.contains("short") ? "black" : "dark");
+      }
+    } catch (e) { /* canvas tainted or unsupported: leave it */ }
+  }
+  document.addEventListener("load", e => {
+    if (e.target.tagName === "IMG") probeDark(e.target);
+  }, true);
+  // exposed for inline onerror handlers: step to the next real thumbnail
+  window.SemiBotThumb = img => { img.dataset.step = img.dataset.step || "0"; fixThumbs(); };
+
+  function num(str) {
+    // "168,976 views" -> 168976 ; "1.2k views" -> 1200
+    if (!str) return 0;
+    const m = String(str).replace(/,/g, "").match(/([\d.]+)\s*([kmb])?/i);
+    if (!m) return 0;
+    const mult = { k: 1e3, m: 1e6, b: 1e9 }[(m[2] || "").toLowerCase()] || 1;
+    return Math.round(parseFloat(m[1]) * mult);
+  }
+
+  function fmt(n) { return Number(n).toLocaleString("en-GB"); }
+
+  function thumbUrl(v, big) {
+    // use the scraped thumbnail; fall back to YouTube's CDN by id
+    if (v.thumb) return v.thumb;
+    if (!v.id) return "";
+    return `https://i.ytimg.com/vi/${v.id}/${big ? "hqdefault" : "mqdefault"}.jpg`;
+  }
+
+  function tagFor(v) {
+    const t = (v.title || "").toLowerCase();
+    if (v.live) return "live";
+    if (/forsaken/.test(t)) return "forsaken";
+    if (/act|voice|pov|character|impression/.test(t)) return "voice";
+    if (/edit|green ?screen|trailer|shorts?|capcut|#/.test(t)) return "edit";
+    return "other";
+  }
+  const TAGLABEL = { forsaken: "Forsaken", voice: "Voice", other: "Games", edit: "Edit", live: "Live" };
+
+  function relTime(iso) {
+    if (!iso) return "";
+    const d = (Date.now() - new Date(iso).getTime()) / 1000;
+    if (d < 60) return "just now";
+    if (d < 3600) return Math.floor(d / 60) + " min ago";
+    if (d < 86400) return Math.floor(d / 3600) + " hr ago";
+    return Math.floor(d / 86400) + " d ago";
+  }
+
+  /* ---------- card templates ---------- */
+  function videoCard(v, i) {
+    const tag = tagFor(v);
+    const id = v.id || "";
+    return `<a class="vcard reveal in" data-tag="${tag}" href="${esc(v.url || "#")}" target="_blank" rel="noopener"
+        style="transition-delay:${Math.min(i * 25, 250)}ms" data-vid="${esc(id)}"
+        ${id ? `data-embed="${esc(id)}" data-title="${esc(v.title)}" data-sub="${esc(v.views || "")} views · ${esc(v.age || "")}"` : ""}>
+      <div class="thumb">
+        <img src="${esc(thumbUrl(v, true))}" data-ytid="${esc(id)}" data-src="${esc(v.thumb || "")}"
+             alt="${esc(v.title)} thumbnail" loading="lazy" decoding="async"
+             onload="this.classList.add('loaded')" onerror="window.SemiBotThumb&&window.SemiBotThumb(this)">
+        <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        ${v.duration ? `<span class="dur">${esc(v.duration)}</span>` : ""}
+      </div>
+      <div class="vbody">
+        <div class="vtitle">${esc(v.title)}</div>
+        <div class="vmeta"><span class="tag ${tag}">${TAGLABEL[tag]}</span>
+          ${v.views ? `<span>${/view/i.test(v.views) ? esc(v.views) : esc(v.views) + " views"}</span>` : ""}
+          ${v.age ? `<span>·</span><span>${esc(v.age)}</span>` : ""}</div>
+      </div>
+    </a>`;
+  }
+
+  function shortCard(s, i) {
+    return `<a class="short" href="${esc(s.url || "#")}" target="_blank" rel="noopener" style="transition-delay:${Math.min(i * 20, 220)}ms"
+      ${s.id ? `data-embed="${esc(s.id)}" data-vertical="1" data-title="${esc(s.title)}" data-sub="${esc(s.views || "")}"` : ""}>
+      <img src="${esc(thumbUrl(s, false))}" data-ytid="${esc(s.id || "")}" data-src="${esc(s.thumb || "")}"
+           alt="${esc(s.title)} thumbnail" loading="lazy" decoding="async"
+           onload="this.classList.add('loaded')" onerror="window.SemiBotThumb&&window.SemiBotThumb(this)">
+      <div class="splay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="st"><b>${esc(s.title || "Short")}</b><small>${esc(s.views || "")}</small></div>
+    </a>`;
+  }
+
+  function playlistCard(p) {
+    const count = p.count && /video/i.test(p.count) ? p.count : (p.count || "");
+    return `<a class="pl" href="${esc(p.url || "#")}" target="_blank" rel="noopener">
+      ${p.thumb ? `<img class="plthumb" src="${esc(p.thumb)}" alt="" loading="lazy" onload="this.classList.add('loaded')">` : ""}
+      <div class="plinfo"><b>${esc(p.title)}</b><small>${esc(count)}</small></div>
+      <span class="plarrow">↗</span>
+    </a>`;
+  }
+
+  function linkCard(l) {
+    const host = (() => { try { return new URL(l.url).hostname.replace(/^www\./, ""); } catch { return l.url; } })();
+    return `<a class="soc" href="${esc(l.url)}" target="_blank" rel="noopener">
+      <div style="display:flex;align-items:center">
+        <img class="fav" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64" alt="" loading="lazy">
+        <span class="arrow">↗</span>
+      </div>
+      <b>${esc(l.title || host)}</b><small>${esc(host)}</small>
+    </a>`;
+  }
+
+  /* ---------- embedded player ---------- */
+  // Turns a card click into an in-page YouTube embed instead of a new tab.
+  const PLAYER = {
+    id: null,
+    open(id, meta) {
+      if (!id) return;
+      this.id = id;
+      const m = $("#playerModal");
+      const frame = $("#playerFrame");
+      const vertical = !!(meta && meta.vertical);
+      frame.classList.toggle("vertical", vertical);
+      $("#playerTitle").textContent = (meta && meta.title) || "SemiBot";
+      $("#playerSub").textContent = (meta && meta.sub) || "@SemiBotPlays";
+      const host = location.hostname || "127.0.0.1";
+      const origin = encodeURIComponent(location.origin);
+      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1&origin=${origin}"
+        title="${esc((meta && meta.title) || "YouTube video player")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+      $("#playerLink").href = `https://www.youtube.com/watch?v=${id}`;
+      m.classList.add("open");
+      document.body.style.overflow = "hidden";
+      $("#playerClose").focus();
+    },
+    close() {
+      const m = $("#playerModal");
+      if (!m || !m.classList.contains("open")) return;
+      m.classList.remove("open");
+      $("#playerFrame").innerHTML = "";
+      this.id = null;
+      document.body.style.overflow = "";
+    }
+  };
+  window.SemiBotPlayer = PLAYER;
+
+  // click delegation: any card with a video id opens the embed
+  document.addEventListener("click", e => {
+    const card = e.target.closest("[data-embed]");
+    if (!card) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // let new-tab clicks through
+    e.preventDefault();
+    PLAYER.open(card.dataset.embed, {
+      title: card.dataset.title,
+      sub: card.dataset.sub,
+      vertical: card.dataset.vertical === "1"
+    });
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") PLAYER.close(); });
+  document.addEventListener("click", e => {
+    if (e.target.id === "playerModal") PLAYER.close();
+    if (e.target.closest("#playerClose")) PLAYER.close();
+  });
+
+  /* ---------- featured player ---------- */
+  let featuredId = null;
+  function renderFeature(list) {
+    const side = $("#featureList");
+    if (!side) return;
+    const vids = (list || []).filter(v => v.id).slice(0, 8);
+    if (!vids.length) return;
+    side.innerHTML = vids.map((v, i) => `
+      <button class="fs-item ${i === 0 ? "active" : ""}" data-embed="${esc(v.id)}" data-title="${esc(v.title)}"
+              data-sub="${esc(v.views || "")} views · ${esc(v.age || "")}">
+        <img src="${esc(thumbUrl(v, false))}" data-ytid="${esc(v.id || "")}" data-src="${esc(v.thumb || "")}"
+             alt="" loading="lazy" onload="this.classList.add('loaded')" onerror="window.SemiBotThumb&&window.SemiBotThumb(this)">
+        <span>${esc(v.title)}<small>${esc(v.views || "")} views · ${esc(v.age || "")}</small></span>
+      </button>`).join("");
+    side.querySelectorAll(".fs-item").forEach(b => b.addEventListener("click", () => {
+      side.querySelectorAll(".fs-item").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      setFeature(b.dataset.embed, b.dataset.title, b.dataset.sub);
+    }));
+    setFeature(vids[0].id, vids[0].title, `${vids[0].views || ""} views · ${vids[0].age || ""}`);
+  }
+  function setFeature(id, title, sub) {
+    if (!id) return;
+    featuredId = id;
+    const origin = encodeURIComponent(location.origin);
+    $("#featureFrame").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1&origin=${origin}"
+      title="${esc(title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    $("#featureTitle").textContent = title || "SemiBot";
+    $("#featureSub").textContent = sub || "";
+    $("#featureOpen").dataset.embed = id;
+    $("#featureOpen").dataset.title = title || "";
+  }
+
+  /* ---------- render ---------- */
+  function renderLive(d) {
+    const pill = $("#livePill");
+    if (pill) {
+      const ok = d.status && d.status.lastOk;
+      const err = d.status && d.status.error;
+      pill.classList.toggle("stale", !!err);
+      pill.innerHTML = `<span class="dot"></span><b>${err ? "reconnecting" : "live data"}</b> · ${ok ? relTime(new Date(ok * 1000).toISOString()) : "…"}`;
+    }
+  }
+
+  function renderChannel(d) {
+    const c = d.channel || {};
+    // brand avatar
+    const mark = $("#brandMark");
+    if (mark && c.avatar) mark.innerHTML = `<img src="${esc(c.avatar)}" alt="SemiBot avatar">`;
+    // channel banner behind the hero, if the channel has one
+    const heroBg = $(".hero-bg");
+    if (heroBg && c.banner) heroBg.style.setProperty("--banner", `url("${c.banner}")`);
+
+    // hero
+    const subs = num(c.subs), vids = num(c.videoCount), views = num(c.views);
+    const setTxt = (sel, val) => { const el = $(sel); if (el) el.textContent = val; };
+    setTxt("#hSubs", fmt(subs));
+    setTxt("#hVids", fmt(vids));
+    setTxt("#hViews", fmt(views));
+    const eyebrow = $("#hEyebrow");
+    if (eyebrow) eyebrow.innerHTML = `<i class="dot-live"></i> ${fmt(subs)} subs · ${fmt(views)} views · ${fmt(vids)} uploads`;
+
+    // stats counters
+    $$("[data-stat]").forEach(el => {
+      const k = el.dataset.stat;
+      const target = k === "subs" ? subs : k === "videos" ? vids : k === "views" ? views : (d.playlists || []).length;
+      animateCount(el, target);
+    });
+
+    // goal
+    const pct = Math.min(100, (subs / 1000) * 100);
+    const fill = $("#goalFill"), pctEl = $("#goalPct");
+    if (fill) requestAnimationFrame(() => (fill.style.width = pct.toFixed(1) + "%"));
+    if (pctEl) pctEl.textContent = `${pct.toFixed(1)}% · ${fmt(subs)} / 1,000`;
+
+    // about facts
+    const facts = $("#facts");
+    if (facts) {
+      const rows = [
+        ["Channel", c.name || "SemiBot"],
+        ["Handle", c.handle || "@SemiBotPlays"],
+        ["Joined", (c.joined || "").replace(/^Joined\s*/, "")],
+        ["Subscribers", c.subs || ""],
+        ["Videos", c.videoCount || ""],
+        ["Total views", c.views || ""],
+      ].filter(r => r[1]);
+      facts.innerHTML = rows.map(([k, v]) => `<div class="fact"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+    }
+
+    // description quote
+    const q = $("#bio");
+    if (q && c.description) {
+      const clean = c.description.replace(/\s+/g, " ").trim();
+      q.textContent = "“" + clean + "”";
+    }
+
+    // links
+    const socials = $("#socials");
+    if (socials && c.links) {
+      const all = [{ title: "YouTube", url: c.channelUrl || "https://www.youtube.com/@SemiBotPlays" }, ...c.links];
+      socials.innerHTML = all.map(linkCard).join("");
+    }
+  }
+
+  function renderVideos(list) {
+    const grid = $("#vgrid");
+    if (!grid) return;
+    const items = list || [];
+    const shown = state.filter === "all" ? items : items.filter(v => tagFor(v) === state.filter);
+    grid.innerHTML = shown.length
+      ? shown.map(videoCard).join("")
+      : `<div class="empty" style="grid-column:1/-1">No uploads in this filter right now.</div>`;
+    const count = $("#vCount");
+    if (count) count.textContent = `${shown.length} of ${items.length} latest uploads`;
+  }
+
+  function renderShorts(list) {
+    const g = $("#shortsGrid");
+    if (!g) return;
+    g.innerHTML = (list || []).slice(0, 12).map(shortCard).join("") ||
+      `<div class="empty" style="grid-column:1/-1">No shorts found.</div>`;
+  }
+
+  /* ---------- real thumbnails for every card ---------- */
+  // Every YouTube video id has a thumbnail at a predictable address, so a card
+  // never shows an empty box: we try the scraped URL, then YouTube's own copies.
+  function fixThumbs() {
+    $$("img[data-ytid]").forEach(img => {
+      // already showing a real image: leave it alone
+      if (img.complete && img.naturalWidth > 0) { img.classList.add("loaded"); return; }
+      if (img.dataset.fixed) return;
+      const id = img.dataset.ytid;
+      const step = parseInt(img.dataset.step || "0", 10);
+      const sources = [
+        img.dataset.src || "",
+        `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
+        `https://i.ytimg.com/vi/${id}/sddefault.jpg`,
+        `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+        `https://i.ytimg.com/vi/${id}/mqdefault.jpg`,
+      ].filter(Boolean);
+      const next = step + 1;
+      if (next < sources.length) {
+        img.dataset.step = String(next);
+        img.dataset.src = sources[next];
+        img.src = sources[next];
+        // decoded from cache without firing onload: show it ourselves
+        if (img.complete && img.naturalWidth > 0) img.classList.add("loaded");
+      } else {
+        img.dataset.fixed = "1";
+        const holder = img.closest(".thumb") || img.closest(".short");
+        if (holder) holder.classList.add(holder.classList.contains("short") ? "black" : "dark");
+      }
+    });
+  }
+
+  function renderStreams(list) {
+    const g = $("#streamGrid");
+    if (!g) return;
+    const live = (list || []).map(s => ({ ...s, live: true }));
+    g.innerHTML = live.length ? live.slice(0, 6).map(videoCard).join("")
+      : `<div class="empty" style="grid-column:1/-1">No past streams listed.</div>`;
+  }
+
+  function renderPlaylists(list) {
+    const g = $("#plist");
+    if (!g) return;
+    g.innerHTML = (list || []).map(playlistCard).join("") ||
+      `<div class="empty" style="grid-column:1/-1">No playlists.</div>`;
+  }
+
+  function animateCount(el, target) {
+    if (!target) { el.textContent = "0"; return; }
+    const dur = 1400, start = performance.now();
+    const from = 0;
+    const step = now => {
+      const p = Math.min((now - start) / dur, 1);
+      const val = Math.floor(from + (target - from) * (1 - Math.pow(1 - p, 3)));
+      el.textContent = fmt(val);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function renderAll(d) {
+    state.data = d;
+    renderChannel(d);
+    renderLive(d);
+    renderVideos(d.videos);
+    renderFeature(d.videos);
+    renderShorts(d.shorts);
+    renderStreams(d.streams);
+    renderPlaylists(d.playlists);
+    fixThumbs();
+  }
+
+  /* ---------- fetch loop ---------- */
+  let lastStamp = "";
+  let usedFallback = false;
+
+  // The static snapshot (data/channel.js) is loaded on every page as a backup:
+  // it means the site still fills itself on a host with no Python backend.
+  function snapshot() {
+    const d = window.SEMIBOT_DATA;
+    return d && (d.videos || []).length ? d : null;
+  }
+
+  function useSnapshot(reason) {
+    const d = snapshot();
+    if (!d) return false;
+    if (!usedFallback) {
+      usedFallback = true;
+      renderAll(d);
+      const pill = $("#livePill");
+      if (pill) {
+        pill.classList.add("stale");
+        pill.innerHTML = `<span class="dot"></span><b>snapshot</b> · ${d.fetchedAt ? new Date(d.fetchedAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "saved data"}`;
+      }
+    }
+    return true;
+  }
+
+  async function load() {
+    try {
+      const r = await fetch(API + "?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json();
+      if (!d || !d.videos) throw new Error("no data");
+      usedFallback = false;
+      const stamp = (d.fetchedAt || "") + "|" + (d.videos || []).length + "|" + (d.shorts || []).length;
+      if (stamp !== lastStamp) { lastStamp = stamp; renderAll(d); }
+      else renderLive(d);
+      document.body.classList.add("data-ready");
+    } catch (e) {
+      // no live endpoint (static host, or the server is down): show the snapshot
+      if (useSnapshot(e)) return;
+      const pill = $("#livePill");
+      if (pill) { pill.classList.add("stale"); pill.innerHTML = `<span class="dot"></span><b>offline</b> · no data`; }
+    }
+  }
+
+  /* ---------- wiring ---------- */
+  document.addEventListener("DOMContentLoaded", () => {
+    // filters (home page)
+    const filters = $("#filters");
+    if (filters) filters.addEventListener("click", e => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      $$(".chip", filters).forEach(c => c.classList.remove("active"));
+      b.classList.add("active");
+      state.filter = b.dataset.f;
+      renderVideos(state.data ? state.data.videos : []);
+    });
+
+    // nav scrolled state
+    const nav = $("#nav");
+    if (nav) addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 20), { passive: true });
+
+    // reveal on scroll
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: .12 });
+    $$(".reveal").forEach(el => io.observe(el));
+
+    const yr = $("#yr"); if (yr) yr.textContent = new Date().getFullYear();
+
+    // first paint from the saved snapshot, then live data replaces it when it arrives
+    if (snapshot()) useSnapshot("first paint");
+    load();
+    setInterval(load, REFRESH_MS);
+  });
+
+  // expose for debugging / other pages
+  window.SemiBot = { load, state };
+})();
+
+</script>
+</body>
+</html>
